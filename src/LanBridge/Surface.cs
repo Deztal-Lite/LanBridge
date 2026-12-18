@@ -7,7 +7,7 @@ internal static class Surface
     public static readonly Color Paper = Color.FromArgb(246,246,248);
     public static readonly Color Hairline = Color.FromArgb(229,229,234);
     public static readonly Color Ink = Color.FromArgb(29,29,31);
-    public static readonly Font Bold = new("Microsoft YaHei UI",12,FontStyle.Bold);
+    public static readonly Font Bold = new(Lang.FontFamily,12,FontStyle.Bold);
 
     public static void Text(Graphics g, string text, Rectangle rect, Color color, Font? font = null, bool right = false)
     {
@@ -15,7 +15,7 @@ internal static class Surface
             TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix |
             (right ? TextFormatFlags.Right : TextFormatFlags.Left));
     }
-    private static readonly Font Body = new("Microsoft YaHei UI",12);
+    private static readonly Font Body = new(Lang.FontFamily,12);
     public static void Fill(Graphics g, Rectangle rect, Color color, int radius)
     {
         if (rect.Width <= 0 || rect.Height <= 0) return;
@@ -36,7 +36,7 @@ internal static class Surface
         view.BackColor = Paper;
         view.HeaderStyle = ColumnHeaderStyle.None;
         view.Columns.Clear();
-        view.Columns.Add("设备",205);
+        view.Columns.Add(Lang.T("设备"),205);
         view.Resize += (_,_) => view.Columns[0].Width = Math.Max(1,view.ClientSize.Width-19);
         Rows(view,70);
         view.OwnerDraw = true;
@@ -131,5 +131,3 @@ internal sealed class Facts : Panel
         }
     }
 }
-
-

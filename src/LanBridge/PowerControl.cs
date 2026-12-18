@@ -78,12 +78,12 @@ internal sealed class PowerControl : IDisposable
     {
         popup = new Form
         {
-            Text = "副机电源操作", FormBorderStyle = FormBorderStyle.FixedToolWindow,
+            Text = Lang.T("副机电源操作"), FormBorderStyle = FormBorderStyle.FixedToolWindow,
             ShowInTaskbar = false, TopMost = true, StartPosition = FormStartPosition.Manual,
             Font = owner.Font, AutoScaleMode = AutoScaleMode.Font, ClientSize = new Size(330, 120)
         };
-        message = new Label { Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleCenter, Text = "10 秒后执行电源操作" };
-        var cancel = new Button { Dock = DockStyle.Bottom, Height = 40, Text = "取消操作" };
+        message = new Label { Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleCenter, Text = Lang.T("10 秒后执行电源操作") };
+        var cancel = new Button { Dock = DockStyle.Bottom, Height = 40, Text = Lang.T("取消操作") };
         cancel.Click += (_, _) => Cancel();
         popup.Controls.Add(message);
         popup.Controls.Add(cancel);
@@ -99,7 +99,7 @@ internal sealed class PowerControl : IDisposable
         int seconds = (int)Math.Ceiling((deadline - Environment.TickCount64) / 1000d);
         if (seconds > 0)
         {
-            if (message is not null) message.Text = $"副机将在 {seconds} 秒后{(pending == "restart" ? "重启" : "关机")}";
+            if (message is not null) message.Text = Lang.T("副机将在 {0} 秒后{1}", seconds, (pending == "restart" ? Lang.T("重启") : Lang.T("关机")));
             return;
         }
         string action = pending;
@@ -114,25 +114,25 @@ internal sealed class PowerControl : IDisposable
                     UseShellExecute = false, CreateNoWindow = true,
                     Arguments = action == "restart" ? "/r /t 0" : "/s /t 0"
                 });
-                if (process is null) throw new IOException("系统未启动电源命令。");
+                if (process is null) throw new IOException(Lang.T("系统未启动电源命令。"));
                 await process.WaitForExitAsync().ConfigureAwait(false);
                 if (process.ExitCode != 0)
                 {
                     state.Log($"电源操作失败（Windows {process.ExitCode}）。");
-                    PostNotice($"Windows 拒绝电源操作，错误码 {process.ExitCode}。");
+                    PostNotice(Lang.T("Windows 拒绝电源操作，错误码 {0}。", process.ExitCode));
                 }
             }
             catch (Exception e)
             {
                 state.Log($"电源操作失败：{e.Message}");
-                PostNotice("电源操作失败，请检查本机 Windows 电源权限和日志。");
+                PostNotice(Lang.T("电源操作失败，请检查本机 Windows 电源权限和日志。"));
             }
         });
     }
 
     private void PostNotice(string text)
     {
-        try { owner.BeginInvoke(() => MessageBox.Show(text, "副机电源操作", MessageBoxButtons.OK, MessageBoxIcon.Warning)); }
+        try { owner.BeginInvoke(() => MessageBox.Show(text, Lang.T("副机电源操作"), MessageBoxButtons.OK, MessageBoxIcon.Warning)); }
         catch (InvalidOperationException) { }
     }
     public void Cancel()
@@ -151,7 +151,7 @@ internal sealed class PowerControl : IDisposable
             if (!Application.SetSuspendState(PowerState.Suspend, false, false))
             {
                 state.Log($"{reason}睡眠：Windows 拒绝睡眠。");
-                if (reason == "远程") PostNotice("Windows 拒绝睡眠，请检查电源权限和系统支持的睡眠状态。");
+                if (reason == "远程") PostNotice(Lang.T("Windows 拒绝睡眠，请检查电源权限和系统支持的睡眠状态。"));
             }
         }
         catch (Exception e) { state.Log($"{reason}睡眠失败：{e.Message}"); }
@@ -167,7 +167,7 @@ internal sealed class PowerControl : IDisposable
         using var key = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run");
         if (enabled)
         {
-            string executable = Environment.ProcessPath ?? throw new IOException("找不到应用程序路径。");
+            string executable = Environment.ProcessPath ?? throw new IOException(Lang.T("找不到应用程序路径。"));
             key.SetValue("LanBridge", $"\"{executable}\" --silent");
         }
         else key.DeleteValue("LanBridge", throwOnMissingValue: false);

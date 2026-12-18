@@ -7,8 +7,8 @@ internal static class Studio
     public static readonly Color Canvas = Color.FromArgb(242, 244, 248);
     public static readonly Color Blue = Color.FromArgb(0, 113, 227);
     public static readonly Color Muted = Color.FromArgb(104, 104, 110);
-    public static readonly Font Section = new("Microsoft YaHei UI", 13, FontStyle.Bold);
-    public static readonly Font Title = new("Microsoft YaHei UI", 20, FontStyle.Bold);
+    public static readonly Font Section = new(Lang.FontFamily, 13, FontStyle.Bold);
+    public static readonly Font Title = new(Lang.FontFamily, 20, FontStyle.Bold);
 
     public static GraphicsPath Rounded(Rectangle bounds, int radius)
     {
@@ -39,8 +39,8 @@ internal sealed class SoftButton : Button
     protected override void OnMouseLeave(EventArgs e) { base.OnMouseLeave(e); hover = false; Invalidate(); }
     protected override void OnPaint(PaintEventArgs e)
     {
-        bool primary = Text is "配对设备" or "确定" or "保存并关闭" or "添加只读共享";
-        bool danger = Text is "删除" or "关机" or "撤销所选信任";
+        bool primary = Text == Lang.T("配对设备") || Text == Lang.T("确定") || Text == Lang.T("保存并关闭") || Text == Lang.T("添加只读共享");
+        bool danger = Text == Lang.T("删除") || Text == Lang.T("关机") || Text == Lang.T("撤销所选信任");
         bool side = TextAlign == ContentAlignment.MiddleLeft;
         var fill = primary && Enabled ? Studio.Blue : side ? Surface.Paper : Color.FromArgb(240,240,243);
         var ink = primary ? Color.White : danger ? Color.Firebrick : Surface.Ink;
@@ -54,7 +54,7 @@ internal sealed class SoftButton : Button
         g.FillPath(brush, shape);
         if (side)
         {
-            string glyph = Text switch { "扫描网段" => "\uE721", "手动连接" => "\uE710", "本机共享" => "\uE8B7", _ => "\uE713" };
+            string glyph = Text switch { var t when t == Lang.T("扫描网段") => "\uE721", var t when t == Lang.T("手动连接") => "\uE710", var t when t == Lang.T("本机共享") => "\uE8B7", _ => "\uE713" };
             using var symbols = new Font("Segoe MDL2 Assets",14);
             Surface.Text(g,glyph,new(10,0,34,Height),Studio.Muted,symbols);
             Surface.Text(g,Text,new(48,0,Width-50,Height),Surface.Ink);
@@ -64,5 +64,3 @@ internal sealed class SoftButton : Button
         if (Focused && ShowFocusCues) ControlPaint.DrawFocusRectangle(g, Rectangle.Inflate(ClientRectangle, -4, -4));
     }
 }
-
-

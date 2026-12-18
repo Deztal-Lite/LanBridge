@@ -11,6 +11,7 @@ internal sealed record TrustedPeer(string Id, string Name, string Mac, string Ke
 internal sealed record TransferRecord(DateTimeOffset At, string Name, string Direction, long Bytes, string Result);
 internal sealed record Settings
 {
+    public string Language { get; init; } = "";
     public bool Agent { get; init; }
     public int DiscoveryPort { get; init; } = 39100;
     public int ControlPort { get; init; } = 39100;
@@ -29,7 +30,7 @@ internal static class Codec
     public static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web) { MaxDepth = 24 };
     public static byte[] Encode<T>(T value) => JsonSerializer.SerializeToUtf8Bytes(value, Options);
     public static T Decode<T>(ReadOnlySpan<byte> bytes) =>
-        JsonSerializer.Deserialize<T>(bytes, Options) ?? throw new InvalidDataException("数据为空。");
+        JsonSerializer.Deserialize<T>(bytes, Options) ?? throw new InvalidDataException(Lang.T("数据为空。"));
     public static void Write<T>(string path, T value) => Atomic(path, Encode(value));
     public static void Atomic(string path, byte[] bytes)
     {
@@ -91,11 +92,11 @@ internal sealed class State
     }
     public void Import(string path)
     {
-        if (new FileInfo(path).Length > 1024 * 1024) throw new InvalidDataException("配置文件过大。");
+        if (new FileInfo(path).Length > 1024 * 1024) throw new InvalidDataException(Lang.T("配置文件过大。"));
         var incoming = Codec.Decode<Settings>(File.ReadAllBytes(path));
         Update(old => incoming with
         {
-            Peers = old.Peers, AllowControl = false, AutoStart = false, Paused = true
+            Language = old.Language, Peers = old.Peers, AllowControl = false, AutoStart = false, Paused = true
         });
     }
     public void Log(string message)
@@ -122,14 +123,14 @@ internal sealed class State
             || s.ControlPort == s.FilePort || s.IdleSleepMinutes is < 0 or > 1440
             || s.NightSleep is null || (s.NightSleep.Length > 0 && !TimeOnly.TryParseExact(s.NightSleep, "HH:mm", out _))
             || s.Shares is null || s.Shares.Length > 128 || s.Peers is null || s.Peers.Length > 256)
-            throw new InvalidDataException("配置无效。请检查端口、定时时间和配置格式。");
+            throw new InvalidDataException(Lang.T("配置无效。请检查端口、定时时间和配置格式。"));
         if (s.Shares.Any(x => x is null || !Guid.TryParse(x.Id, out _) || string.IsNullOrWhiteSpace(x.Name)
             || x.Name.Length > 120 || !ShareFiles.IsLocal(x.Path) || string.IsNullOrWhiteSpace(x.Volume))
             || s.Shares.Select(x => x.Id).Distinct().Count() != s.Shares.Length)
-            throw new InvalidDataException("共享配置无效。请使用本地盘符和有效的共享名称。");
+            throw new InvalidDataException(Lang.T("共享配置无效。请使用本地盘符和有效的共享名称。"));
         if (s.Peers.Any(x => x is null || x.Id is null || x.Id.Length != 64 || string.IsNullOrWhiteSpace(x.Name)
             || x.Key is null || x.Key.Length > 256 || !NetworkPlan.ValidMac(x.Mac)))
-            throw new InvalidDataException("信任列表格式无效。");
+            throw new InvalidDataException(Lang.T("信任列表格式无效。"));
     }
 }
 
@@ -156,11 +157,11 @@ internal sealed class Identity : IDisposable
         {
             var mac = preferredMac ?? NetworkPlan.Find()?.Mac ?? NetworkPlan.PhysicalMac();
             if (mac is null)
-                throw new InvalidOperationException("未找到物理网卡。请启用一个有线或无线网卡后再启动。");
+                throw new InvalidOperationException(Lang.T("未找到物理网卡。请启用一个有线或无线网卡后再启动。"));
             data = new(Guid.NewGuid(), mac);
         }
         if (data.Instance == Guid.Empty || !NetworkPlan.ValidMac(data.Mac))
-            throw new InvalidDataException("设备身份文件无效。");
+            throw new InvalidDataException(Lang.T("设备身份文件无效。"));
         Mac = data.Mac;
         Id = Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes($"{Mac}/{data.Instance:D}")));
         string certificatePath = Path.Combine(root, "identity.pfx");
@@ -179,14 +180,14 @@ internal sealed class Identity : IDisposable
             // owns this temporary import, so no certificate store entry or persistent import is added.
             Certificate = new X509Certificate2(pfx, "", X509KeyStorageFlags.UserKeySet);
         }
-        using var key = Certificate.GetECDsaPrivateKey() ?? throw new CryptographicException("设备私钥不可用。");
+        using var key = Certificate.GetECDsaPrivateKey() ?? throw new CryptographicException(Lang.T("设备私钥不可用。"));
         Key = Convert.ToBase64String(key.ExportSubjectPublicKeyInfo());
         if (!File.Exists(path)) Codec.Write(path, data);
     }
 
     public byte[] Sign(byte[] challenge)
     {
-        using var key = Certificate.GetECDsaPrivateKey() ?? throw new CryptographicException("设备私钥不可用。");
+        using var key = Certificate.GetECDsaPrivateKey() ?? throw new CryptographicException(Lang.T("设备私钥不可用。"));
         return key.SignData(challenge, HashAlgorithmName.SHA256);
     }
 

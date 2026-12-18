@@ -63,7 +63,7 @@ internal sealed class LanService : IAsyncDisposable
     private readonly Task loop;
     private Binding? binding;
     private NetworkPlan? network;
-    private string status = "正在检查网络…";
+    private string status = Lang.T("正在检查网络…");
     private long lastActivity = Environment.TickCount64;
     private int activeTransfers;
     private int sequence;
@@ -140,7 +140,7 @@ internal sealed class LanService : IAsyncDisposable
                         current = null;
                     }
                     if (plan is null)
-                        SetStatus("未检测到活动的私有 IPv4 局域网。每 5 秒重试。");
+                        SetStatus(Lang.T("未检测到活动的私有 IPv4 局域网。每 5 秒重试。"));
                     else
                     {
                         if (current is null)
@@ -159,7 +159,7 @@ internal sealed class LanService : IAsyncDisposable
                             using var sender = new UdpClient(new IPEndPoint(plan.Address, 0)) { EnableBroadcast = true };
                             await sender.SendAsync(packet, new IPEndPoint(plan.Broadcast, s.DiscoveryPort), token).ConfigureAwait(false);
                         }
-                        SetStatus("局域网服务已就绪。");
+                        SetStatus(Lang.T("局域网服务已就绪。"));
                     }
                     Volatile.Write(ref inventory, WindowsInfo.Disks());
                     foreach (var share in s.Shares) _ = ShareFiles.Available(share);
@@ -169,11 +169,11 @@ internal sealed class LanService : IAsyncDisposable
                 catch (SocketException e)
                 {
                     SetStatus(e.SocketErrorCode == SocketError.AddressAlreadyInUse
-                        ? "端口被占用。请在设置中更换端口或释放占用，程序会自动重试。"
-                        : $"网络连接失败，5 秒后重试（{e.SocketErrorCode}）。");
+                        ? Lang.T("端口被占用。请在设置中更换端口或释放占用，程序会自动重试。")
+                        : Lang.T("网络连接失败，5 秒后重试（{0}）。", e.SocketErrorCode));
                 }
                 catch (Exception e) when (e is not OperationCanceledException)
-                { SetStatus($"后台刷新失败，5 秒后重试。{Wire.PublicMessage(e)}"); }
+                { SetStatus(Lang.T("后台刷新失败，5 秒后重试。{0}", Wire.PublicMessage(e))); }
                 await Task.Delay(5000, token).ConfigureAwait(false);
             }
         }
@@ -468,7 +468,7 @@ internal sealed class LanService : IAsyncDisposable
 
     public async Task<(int Apps, int PingOnly)> Scan(CancellationToken token)
     {
-        var plan = Network ?? throw new IOException("局域网尚未就绪。");
+        var plan = Network ?? throw new IOException(Lang.T("局域网尚未就绪。"));
         uint address = NetworkPlan.Number(plan.Address);
         uint mask = NetworkPlan.Number(plan.Mask);
         uint baseAddress = Math.Max(address & mask, address & 0xFFFFFF00);
@@ -508,8 +508,8 @@ internal sealed class LanService : IAsyncDisposable
 
     public async Task Wake(string mac, CancellationToken token)
     {
-        if (!NetworkPlan.ValidMac(mac)) throw new IOException("没有已配对的物理网卡 MAC 地址。");
-        var plan = Network ?? throw new IOException("本机局域网尚未就绪。");
+        if (!NetworkPlan.ValidMac(mac)) throw new IOException(Lang.T("没有已配对的物理网卡 MAC 地址。"));
+        var plan = Network ?? throw new IOException(Lang.T("本机局域网尚未就绪。"));
         byte[] address = Convert.FromHexString(mac);
         byte[] packet = new byte[102];
         Array.Fill(packet, (byte)255, 0, 6);

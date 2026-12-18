@@ -1,0 +1,1427 @@
+{
+  "取消": {
+    "en": "Cancel",
+    "ja": "キャンセル",
+    "zh-Hant": "取消"
+  },
+  "确定": {
+    "en": "OK",
+    "ja": "OK",
+    "zh-Hant": "確定"
+  },
+  "操作失败": {
+    "en": "Operation failed",
+    "ja": "操作に失敗しました",
+    "zh-Hant": "操作失敗"
+  },
+  "名称": {
+    "en": "Name",
+    "ja": "名前",
+    "zh-Hant": "名稱"
+  },
+  "权限": {
+    "en": "Access",
+    "ja": "権限",
+    "zh-Hant": "權限"
+  },
+  "状态": {
+    "en": "Status",
+    "ja": "状態",
+    "zh-Hant": "狀態"
+  },
+  "本地路径": {
+    "en": "Local path",
+    "ja": "ローカルパス",
+    "zh-Hant": "本機路徑"
+  },
+  "管理本机共享": {
+    "en": "Local shares",
+    "ja": "共有の管理",
+    "zh-Hant": "管理本機共用"
+  },
+  "添加只读共享": {
+    "en": "Add read-only",
+    "ja": "読み取り専用で追加",
+    "zh-Hant": "新增唯讀共用"
+  },
+  "切换只读 / 读写": {
+    "en": "Toggle access",
+    "ja": "権限を切替",
+    "zh-Hant": "切換唯讀 / 讀寫"
+  },
+  "重新绑定路径": {
+    "en": "Relink",
+    "ja": "再指定",
+    "zh-Hant": "重新繫結路徑"
+  },
+  "取消共享": {
+    "en": "Unshare",
+    "ja": "共有解除",
+    "zh-Hant": "取消共用"
+  },
+  "暂停 / 恢复": {
+    "en": "Pause / Resume",
+    "ja": "停止 / 再開",
+    "zh-Hant": "暫停 / 恢復"
+  },
+  "关闭": {
+    "en": "Close",
+    "ja": "閉じる",
+    "zh-Hant": "關閉"
+  },
+  "读写": {
+    "en": "Read/write",
+    "ja": "読み書き",
+    "zh-Hant": "讀寫"
+  },
+  "只读": {
+    "en": "Read-only",
+    "ja": "読取専用",
+    "zh-Hant": "唯讀"
+  },
+  "可用": {
+    "en": "Available",
+    "ja": "利用可能",
+    "zh-Hant": "可用"
+  },
+  "路径不可用": {
+    "en": "Unavailable",
+    "ja": "利用不可",
+    "zh-Hant": "路徑不可用"
+  },
+  "本机共享已暂停。": {
+    "en": "Sharing paused.",
+    "ja": "共有を停止中です。",
+    "zh-Hant": "本機共用已暫停。"
+  },
+  "已配对的设备可以访问此列表。添加的共享默认为只读。": {
+    "en": "Paired devices can access these shares. New shares are read-only.",
+    "ja": "ペアリング済みの端末がアクセスできます。新しい共有は読み取り専用です。",
+    "zh-Hant": "已配對的裝置可以存取此清單。新增的共用預設為唯讀。"
+  },
+  "选择要共享的本地文件夹或磁盘": {
+    "en": "Choose a local folder or drive",
+    "ja": "共有するフォルダーまたはドライブを選択",
+    "zh-Hant": "選擇要共用的本機資料夾或磁碟"
+  },
+  "添加共享": {
+    "en": "Add share",
+    "ja": "共有を追加",
+    "zh-Hant": "新增共用"
+  },
+  "在其他电脑上显示的名称": {
+    "en": "Display name on other devices",
+    "ja": "他の端末での表示名",
+    "zh-Hant": "在其他電腦上顯示的名稱"
+  },
+  "开启读写后，已配对设备可修改和删除“{0}”中的文件。继续？": {
+    "en": "Paired devices will be able to edit and delete files in “{0}”. Continue?",
+    "ja": "ペアリング済みの端末から「{0}」内のファイルを変更・削除できるようにしますか？",
+    "zh-Hant": "開啟讀寫後，已配對裝置可修改和刪除「{0}」中的檔案。繼續？"
+  },
+  "确认开启读写": {
+    "en": "Enable write access",
+    "ja": "書き込みを許可",
+    "zh-Hant": "確認開啟讀寫"
+  },
+  "选择“{0}”的新位置": {
+    "en": "Choose a new location for “{0}”",
+    "ja": "「{0}」の新しい場所を選択",
+    "zh-Hant": "選擇「{0}」的新位置"
+  },
+  "作为副机": {
+    "en": "Run as agent",
+    "ja": "子機として使用",
+    "zh-Hant": "作為副機"
+  },
+  "允许远程控制": {
+    "en": "Allow remote control",
+    "ja": "遠隔操作を許可",
+    "zh-Hant": "允許遠端控制"
+  },
+  "登录 Windows 后自动启动到托盘": {
+    "en": "Start in tray at sign-in",
+    "ja": "ログイン時にトレイで起動",
+    "zh-Hant": "登入 Windows 後自動啟動到系統匣"
+  },
+  "暂停本机共享": {
+    "en": "Pause sharing",
+    "ja": "共有を停止",
+    "zh-Hant": "暫停本機共用"
+  },
+  "已配对主机名": {
+    "en": "Paired device",
+    "ja": "ペアリング済み端末",
+    "zh-Hant": "已配對主機名"
+  },
+  "设备 ID": {
+    "en": "Device ID",
+    "ja": "端末 ID",
+    "zh-Hant": "裝置 ID"
+  },
+  "设置与信任管理": {
+    "en": "Settings and trusted devices",
+    "ja": "設定と信頼済み端末",
+    "zh-Hant": "設定與信任管理"
+  },
+  "发现端口 UDP": {
+    "en": "Discovery (UDP)",
+    "ja": "検出ポート UDP",
+    "zh-Hant": "發現連接埠 UDP"
+  },
+  "控制与浏览端口 TCP": {
+    "en": "Control and browsing (TCP)",
+    "ja": "操作・閲覧ポート TCP",
+    "zh-Hant": "控制與瀏覽連接埠 TCP"
+  },
+  "文件传输端口 TCP": {
+    "en": "File transfers (TCP)",
+    "ja": "転送ポート TCP",
+    "zh-Hant": "檔案傳輸連接埠 TCP"
+  },
+  "副机自动睡眠（分钟，0 关闭）": {
+    "en": "Agent idle sleep (min, 0 disables)",
+    "ja": "子機の自動スリープ（分、0 で無効）",
+    "zh-Hant": "副機自動睡眠（分鐘，0 關閉）"
+  },
+  "主机夜间睡眠（HH:mm，留空关闭）": {
+    "en": "Host sleep (HH:mm, blank disables)",
+    "ja": "親機のスリープ（HH:mm、空欄で無効）",
+    "zh-Hant": "主機夜間睡眠（HH:mm，留空關閉）"
+  },
+  "保存并关闭": {
+    "en": "Save",
+    "ja": "保存",
+    "zh-Hant": "儲存並關閉"
+  },
+  "撤销所选信任": {
+    "en": "Unpair",
+    "ja": "ペアリング解除",
+    "zh-Hant": "撤銷所選信任"
+  },
+  "导出配置": {
+    "en": "Export",
+    "ja": "書き出す",
+    "zh-Hant": "匯出設定"
+  },
+  "导入配置": {
+    "en": "Import",
+    "ja": "読み込む",
+    "zh-Hant": "匯入設定"
+  },
+  "打开数据目录": {
+    "en": "Data folder",
+    "ja": "データフォルダー",
+    "zh-Hant": "開啟資料目錄"
+  },
+  "撤销 {0} 的信任？": {
+    "en": "Remove trust for {0}?",
+    "ja": "{0} の信頼を解除しますか？",
+    "zh-Hant": "撤銷 {0} 的信任？"
+  },
+  "撤销信任": {
+    "en": "Unpair device",
+    "ja": "端末の登録解除",
+    "zh-Hant": "撤銷信任"
+  },
+  "邻机设置 (*.json)|*.json": {
+    "en": "LanBridge settings (*.json)|*.json",
+    "ja": "LanBridge 設定 (*.json)|*.json",
+    "zh-Hant": "鄰機設定 (*.json)|*.json"
+  },
+  "导出已保存的配置": {
+    "en": "Export saved settings",
+    "ja": "保存済み設定を書き出す",
+    "zh-Hant": "匯出已儲存的設定"
+  },
+  "导入将替换当前共享和运行设置，导入后先暂停共享。继续？": {
+    "en": "Import will replace shares and settings and pause sharing. Continue?",
+    "ja": "共有と設定を置き換え、共有を停止します。続けますか？",
+    "zh-Hant": "匯入將替換目前共用和執行設定，匯入後先暫停共用。繼續？"
+  },
+  "确认导入": {
+    "en": "Confirm import",
+    "ja": "読み込みの確認",
+    "zh-Hant": "確認匯入"
+  },
+  "正在检查网络…": {
+    "en": "Checking network…",
+    "ja": "ネットワークを確認中…",
+    "zh-Hant": "正在檢查網路…"
+  },
+  "后台操作：{0}": {
+    "en": "Background task: {0}",
+    "ja": "バックグラウンド処理：{0}",
+    "zh-Hant": "背景操作：{0}"
+  },
+  "未检测到活动的私有 IPv4 局域网。每 5 秒重试。": {
+    "en": "No private IPv4 LAN. Retrying in 5 seconds.",
+    "ja": "プライベート IPv4 LAN がありません。5 秒後に再試行します。",
+    "zh-Hant": "未檢測到活動的私有 IPv4 區域網路。每 5 秒重試。"
+  },
+  "局域网服务已就绪。": {
+    "en": "Ready",
+    "ja": "接続待機中",
+    "zh-Hant": "區域網路服務已就緒。"
+  },
+  "端口被占用。请在设置中更换端口或释放占用，程序会自动重试。": {
+    "en": "Port in use. Change the port or free it. Retrying automatically.",
+    "ja": "ポート使用中です。変更または解放してください。自動再試行します。",
+    "zh-Hant": "連接埠被佔用。請在設定中更換連接埠或釋放佔用，程式會自動重試。"
+  },
+  "网络连接失败，5 秒后重试（{0}）。": {
+    "en": "Network error ({0}). Retrying in 5 seconds.",
+    "ja": "接続エラー（{0}）。5 秒後に再試行します。",
+    "zh-Hant": "網路連線失敗，5 秒後重試（{0}）。"
+  },
+  "后台刷新失败，5 秒后重试。{0}": {
+    "en": "Refresh failed. Retrying in 5 seconds. {0}",
+    "ja": "更新失敗。5 秒後に再試行します。{0}",
+    "zh-Hant": "背景重新整理失敗，5 秒後重試。{0}"
+  },
+  "无法验证设备身份。": {
+    "en": "Cannot verify device identity.",
+    "ja": "端末を認証できません。",
+    "zh-Hant": "無法驗證裝置身分。"
+  },
+  "配对码错误、已过期，或尝试次数已用完。": {
+    "en": "Incorrect or expired code, or too many attempts.",
+    "ja": "コードが無効、期限切れ、または試行回数の上限です。",
+    "zh-Hant": "配對碼錯誤、已過期，或嘗試次數已用完。"
+  },
+  "设备 ID 已有另一把密钥。请在副机删除旧信任后重试。": {
+    "en": "Key mismatch. Remove the old pairing on the agent first.",
+    "ja": "鍵が異なります。子機で古い登録を削除してください。",
+    "zh-Hant": "裝置 ID 已有另一把金鑰。請在副機刪除舊信任後重試。"
+  },
+  "文件端口只接受传输请求。": {
+    "en": "This port only accepts files.",
+    "ja": "転送専用ポートです。",
+    "zh-Hant": "檔案連接埠只接受傳輸請求。"
+  },
+  "副机传输任务已满，请稍后重试。": {
+    "en": "Agent busy. Try again later.",
+    "ja": "子機の転送数が上限です。後で再試行してください。",
+    "zh-Hant": "副機傳輸工作已滿，請稍後重試。"
+  },
+  "TLS 握手失败：{0}": {
+    "en": "TLS handshake failed: {0}",
+    "ja": "TLS 接続失敗：{0}",
+    "zh-Hant": "TLS 握手失敗：{0}"
+  },
+  "请求 {0}：{1} {2}": {
+    "en": "Request {0}: {1} {2}",
+    "ja": "要求 {0}：{1} {2}",
+    "zh-Hant": "請求 {0}：{1} {2}"
+  },
+  "文件或路径不可用、被占用，或目标已经存在。": {
+    "en": "Path unavailable, file busy or destination already exists.",
+    "ja": "パスが無効、使用中、または同名の項目があります。",
+    "zh-Hant": "檔案或路徑不可用、被佔用，或目標已經存在。"
+  },
+  "副机无法执行该请求。": {
+    "en": "The agent could not complete the request.",
+    "ja": "子機で処理できませんでした。",
+    "zh-Hant": "副機無法執行該請求。"
+  },
+  "设备尚未配对，或信任已撤销。": {
+    "en": "Device unpaired or trust revoked.",
+    "ja": "未登録または信頼が解除されています。",
+    "zh-Hant": "裝置尚未配對，或信任已撤銷。"
+  },
+  "副机已暂停共享。": {
+    "en": "Sharing paused on agent.",
+    "ja": "子機で共有を停止中です。",
+    "zh-Hant": "副機已暫停共用。"
+  },
+  "共享已取消或不存在。": {
+    "en": "Share removed or missing.",
+    "ja": "共有が見つかりません。",
+    "zh-Hant": "共用已取消或不存在。"
+  },
+  "该共享为只读。": {
+    "en": "This share is read-only.",
+    "ja": "読み取り専用の共有です。",
+    "zh-Hant": "該共用為唯讀。"
+  },
+  "路径无效。": {
+    "en": "Invalid path.",
+    "ja": "無効なパスです。",
+    "zh-Hant": "路徑無效。"
+  },
+  "副机未开启允许远程控制。": {
+    "en": "Remote control disabled on agent.",
+    "ja": "子機で遠隔操作が無効です。",
+    "zh-Hant": "副機未開啟允許遠端控制。"
+  },
+  "未知请求。": {
+    "en": "Unknown request.",
+    "ja": "不明な要求です。",
+    "zh-Hant": "未知請求。"
+  },
+  "共享根目录不能使用此操作。": {
+    "en": "Cannot modify the share root.",
+    "ja": "共有のルートは変更できません。",
+    "zh-Hant": "共用根目錄不能使用此操作。"
+  },
+  "同名项目已存在。": {
+    "en": "Name already in use.",
+    "ja": "同名の項目があります。",
+    "zh-Hant": "同名項目已存在。"
+  },
+  "复制仅支持单个文件。": {
+    "en": "Only single files can be copied.",
+    "ja": "コピーは単一ファイルのみです。",
+    "zh-Hant": "複製僅支援單一檔案。"
+  },
+  "共享已更改。": {
+    "en": "Share changed.",
+    "ja": "共有が変更されました。",
+    "zh-Hant": "共用已更改。"
+  },
+  "文件参数无效。": {
+    "en": "Invalid file parameters.",
+    "ja": "ファイル指定が無効です。",
+    "zh-Hant": "檔案參數無效。"
+  },
+  "共享设置已更改。": {
+    "en": "Share settings changed.",
+    "ja": "共有設定が変更されました。",
+    "zh-Hant": "共用設定已更改。"
+  },
+  "局域网尚未就绪。": {
+    "en": "LAN unavailable.",
+    "ja": "LAN が使えません。",
+    "zh-Hant": "區域網路尚未就緒。"
+  },
+  "没有已配对的物理网卡 MAC 地址。": {
+    "en": "No paired physical MAC address.",
+    "ja": "ペアリングした MAC アドレスがありません。",
+    "zh-Hant": "沒有已配對的實體網路卡 MAC 位址。"
+  },
+  "本机局域网尚未就绪。": {
+    "en": "Local network unavailable.",
+    "ja": "ローカルネットワークが利用できません。",
+    "zh-Hant": "本機區域網路尚未就緒。"
+  },
+  "本机概览": {
+    "en": "This computer",
+    "ja": "このコンピューター",
+    "zh-Hant": "本機概覽"
+  },
+  "主机名": {
+    "en": "Host name",
+    "ja": "ホスト名",
+    "zh-Hant": "主機名"
+  },
+  "角色": {
+    "en": "Role",
+    "ja": "役割",
+    "zh-Hant": "角色"
+  },
+  "最后在线": {
+    "en": "Last seen",
+    "ja": "最終接続",
+    "zh-Hant": "最後線上"
+  },
+  "大小": {
+    "en": "Size",
+    "ja": "サイズ",
+    "zh-Hant": "大小"
+  },
+  "修改时间": {
+    "en": "Modified",
+    "ja": "更新日時",
+    "zh-Hant": "修改時間"
+  },
+  "时间": {
+    "en": "Time",
+    "ja": "時刻",
+    "zh-Hant": "時間"
+  },
+  "方向": {
+    "en": "Type",
+    "ja": "方向",
+    "zh-Hant": "方向"
+  },
+  "文件": {
+    "en": "File",
+    "ja": "ファイル",
+    "zh-Hant": "檔案"
+  },
+  "进度": {
+    "en": "Progress",
+    "ja": "進捗",
+    "zh-Hant": "進度"
+  },
+  "速度": {
+    "en": "Speed",
+    "ja": "速度",
+    "zh-Hant": "速度"
+  },
+  "剩余": {
+    "en": "ETA",
+    "ja": "残り",
+    "zh-Hant": "剩餘"
+  },
+  "下一页": {
+    "en": "Next",
+    "ja": "次へ",
+    "zh-Hant": "下一頁"
+  },
+  "邻机 · 局域网共享": {
+    "en": "LanBridge · LAN sharing",
+    "ja": "LanBridge · LAN 共有",
+    "zh-Hant": "鄰機 · 區域網路共用"
+  },
+  "打开窗口": {
+    "en": "Open",
+    "ja": "開く",
+    "zh-Hant": "開啟視窗"
+  },
+  "退出": {
+    "en": "Quit",
+    "ja": "終了",
+    "zh-Hant": "結束"
+  },
+  "恢复共享": {
+    "en": "Resume sharing",
+    "ja": "共有を再開",
+    "zh-Hant": "恢復共用"
+  },
+  "暂停共享": {
+    "en": "Pause sharing",
+    "ja": "共有を停止",
+    "zh-Hant": "暫停共用"
+  },
+  "邻机": {
+    "en": "LanBridge",
+    "ja": "LanBridge",
+    "zh-Hant": "鄰機"
+  },
+  "局域网设备": {
+    "en": "Devices",
+    "ja": "ネットワーク端末",
+    "zh-Hant": "區域網路裝置"
+  },
+  "扫描网段": {
+    "en": "Scan network",
+    "ja": "端末を検索",
+    "zh-Hant": "掃描網段"
+  },
+  "手动连接": {
+    "en": "Connect by IP",
+    "ja": "IP で接続",
+    "zh-Hant": "手動連線"
+  },
+  "本机共享": {
+    "en": "My shares",
+    "ja": "共有の管理",
+    "zh-Hant": "本機共用"
+  },
+  "设置": {
+    "en": "Settings",
+    "ja": "設定",
+    "zh-Hant": "設定"
+  },
+  "刷新": {
+    "en": "Refresh",
+    "ja": "更新",
+    "zh-Hant": "重新整理"
+  },
+  "显示配对码": {
+    "en": "Show code",
+    "ja": "コード表示",
+    "zh-Hant": "顯示配對碼"
+  },
+  "配对设备": {
+    "en": "Pair",
+    "ja": "ペアリング",
+    "zh-Hant": "配對裝置"
+  },
+  "存储空间": {
+    "en": "Storage",
+    "ja": "ストレージ",
+    "zh-Hant": "儲存空間"
+  },
+  "共享文件": {
+    "en": "Shares",
+    "ja": "共有",
+    "zh-Hant": "共用檔案"
+  },
+  "返回": {
+    "en": "Back",
+    "ja": "戻る",
+    "zh-Hant": "返回"
+  },
+  "下载": {
+    "en": "Download",
+    "ja": "ダウンロード",
+    "zh-Hant": "下載"
+  },
+  "上传": {
+    "en": "Upload",
+    "ja": "アップロード",
+    "zh-Hant": "上傳"
+  },
+  "新建文件夹": {
+    "en": "New folder",
+    "ja": "新規フォルダー",
+    "zh-Hant": "新增資料夾"
+  },
+  "重命名": {
+    "en": "Rename",
+    "ja": "名前を変更",
+    "zh-Hant": "重新命名"
+  },
+  "复制": {
+    "en": "Copy",
+    "ja": "コピー",
+    "zh-Hant": "複製"
+  },
+  "移动": {
+    "en": "Move",
+    "ja": "移動",
+    "zh-Hant": "移動"
+  },
+  "删除": {
+    "en": "Delete",
+    "ja": "削除",
+    "zh-Hant": "刪除"
+  },
+  "更多": {
+    "en": "More",
+    "ja": "その他",
+    "zh-Hant": "更多"
+  },
+  "上一页": {
+    "en": "Prev",
+    "ja": "前へ",
+    "zh-Hant": "上一頁"
+  },
+  "设备信息": {
+    "en": "Device info",
+    "ja": "端末情報",
+    "zh-Hant": "裝置資訊"
+  },
+  "睡眠": {
+    "en": "Sleep",
+    "ja": "スリープ",
+    "zh-Hant": "睡眠"
+  },
+  "锁定": {
+    "en": "Lock",
+    "ja": "ロック",
+    "zh-Hant": "鎖定"
+  },
+  "重启": {
+    "en": "Restart",
+    "ja": "再起動",
+    "zh-Hant": "重新啟動"
+  },
+  "关机": {
+    "en": "Shut down",
+    "ja": "シャットダウン",
+    "zh-Hant": "關機"
+  },
+  "取消倒计时": {
+    "en": "Cancel countdown",
+    "ja": "カウントダウン中止",
+    "zh-Hant": "取消倒數計時"
+  },
+  "远程控制": {
+    "en": "Control",
+    "ja": "遠隔操作",
+    "zh-Hant": "遠端控制"
+  },
+  "网络唤醒": {
+    "en": "Wake",
+    "ja": "起動",
+    "zh-Hant": "網路喚醒"
+  },
+  "请在副机 BIOS 和物理网卡属性中启用魔术包唤醒，建议使用有线网卡。": {
+    "en": "Enable Wake on Magic Packet in BIOS and network adapter settings. Ethernet is recommended.",
+    "ja": "子機の BIOS とネットワークアダプターでマジックパケット起動を有効にしてください。有線 LAN を推奨します。",
+    "zh-Hant": "請在副機 BIOS 和實體網路卡屬性中啟用魔術包喚醒，建議使用有線網路卡。"
+  },
+  "网络唤醒说明": {
+    "en": "Wake-on-LAN help",
+    "ja": "ネットワーク起動のヘルプ",
+    "zh-Hant": "網路喚醒說明"
+  },
+  "传输任务": {
+    "en": "Transfers",
+    "ja": "転送",
+    "zh-Hant": "傳輸工作"
+  },
+  "暂停 / 继续": {
+    "en": "Pause / Resume",
+    "ja": "一時停止 / 再開",
+    "zh-Hant": "暫停 / 繼續"
+  },
+  "取消任务": {
+    "en": "Cancel",
+    "ja": "中止",
+    "zh-Hant": "取消任務"
+  },
+  "历史记录": {
+    "en": "History",
+    "ja": "履歴",
+    "zh-Hant": "歷史記錄"
+  },
+  "选择已配对的设备后可浏览共享": {
+    "en": "Select a paired device to browse its shares.",
+    "ja": "登録済みの端末を選択すると共有を閲覧できます。",
+    "zh-Hant": "選擇已配對的裝置後可瀏覽共用"
+  },
+  "选择左侧设备查看详情，或点击“刷新”查看本机状态。": {
+    "en": "Select a device or refresh for local details.",
+    "ja": "端末を選択するか、更新してこの PC の情報を表示します。",
+    "zh-Hant": "選擇左側裝置查看詳情，或點擊「重新整理」查看本機狀態。"
+  },
+  "退出会取消正在进行的传输。确定退出？": {
+    "en": "Quit and cancel all active transfers?",
+    "ja": "転送を中止して終了しますか？",
+    "zh-Hant": "結束會取消正在進行的傳輸。確定結束？"
+  },
+  "关闭程序：{0}": {
+    "en": "Closing: {0}",
+    "ja": "終了：{0}",
+    "zh-Hant": "關閉程式：{0}"
+  },
+  "夜间定时": {
+    "en": "Scheduled",
+    "ja": "予約",
+    "zh-Hant": "夜間定時"
+  },
+  "空闲": {
+    "en": "Idle",
+    "ja": "待機",
+    "zh-Hant": "閒置"
+  },
+  "此设备已离线。": {
+    "en": "Device offline.",
+    "ja": "オフラインです。",
+    "zh-Hant": "此裝置已離線。"
+  },
+  "{0}    网关 {1}    本机 {2} / {3}    在线 {4}    {5}": {
+    "en": "{0}    Gateway {1}    Local {2} / {3}    Online {4}    {5}",
+    "ja": "{0}    ゲートウェイ {1}    自端末 {2} / {3}    接続中 {4}    {5}",
+    "zh-Hant": "{0}    閘道 {1}    本機 {2} / {3}    線上 {4}    {5}"
+  },
+  "发现一台新设备（原 {0} 已离线）。请核对后重新配对。": {
+    "en": "New device detected. The previous {0} is offline. Verify and pair again.",
+    "ja": "新しい端末を検出しました。元の {0} はオフラインです。確認して再登録してください。",
+    "zh-Hant": "發現一臺新裝置（原 {0} 已離線）。請核對後重新配對。"
+  },
+  "● 在线": {
+    "en": "● Online",
+    "ja": "● オンライン",
+    "zh-Hant": "● 線上"
+  },
+  "○ 离线": {
+    "en": "○ Offline",
+    "ja": "○ オフライン",
+    "zh-Hant": "○ 離線"
+  },
+  "副机": {
+    "en": "Agent",
+    "ja": "子機",
+    "zh-Hant": "副機"
+  },
+  "主机": {
+    "en": "Host",
+    "ja": "親機",
+    "zh-Hant": "主機"
+  },
+  "{0}   {1}\n{2}   {3}\n{4}   最后在线 {5}": {
+    "en": "{0}   {1}\n{2}   {3}\n{4}   Last seen {5}",
+    "ja": "{0}   {1}\n{2}   {3}\n{4}   最終接続 {5}",
+    "zh-Hant": "{0}   {1}\n{2}   {3}\n{4}   最後線上 {5}"
+  },
+  "{0}\r\n{1}\r\n\r\n配对后可查看磁盘和设备详情。": {
+    "en": "{0}\r\n{1}\r\n\r\nPair to view device and disk details.",
+    "ja": "{0}\r\n{1}\r\n\r\nペアリングすると端末とディスクの情報を確認できます。",
+    "zh-Hant": "{0}\r\n{1}\r\n\r\n配對後可查看磁碟和裝置詳情。"
+  },
+  "{0}\r\n\r\n设备已离线。已配对设备可发送网络唤醒包。": {
+    "en": "{0}\r\n\r\nOffline. Paired devices can receive wake packets.",
+    "ja": "{0}\r\n\r\nオフラインです。登録済みなら起動パケットを送信できます。",
+    "zh-Hant": "{0}\r\n\r\n裝置已離線。已配對裝置可發送網路喚醒封包。"
+  },
+  "采样中": {
+    "en": "Sampling",
+    "ja": "計測中",
+    "zh-Hant": "取樣中"
+  },
+  "{0}\r\nCPU 占用  {1}\r\n": {
+    "en": "{0}\r\nCPU  {1}\r\n",
+    "ja": "{0}\r\nCPU  {1}\r\n",
+    "zh-Hant": "{0}\r\nCPU 佔用  {1}\r\n"
+  },
+  "内存总量  {0}\r\n可用内存  {1}\r\n": {
+    "en": "RAM  {0}\r\nFree  {1}\r\n",
+    "ja": "メモリ  {0}\r\n空き  {1}\r\n",
+    "zh-Hant": "記憶體總量  {0}\r\n可用記憶體  {1}\r\n"
+  },
+  "不可用": {
+    "en": "N/A",
+    "ja": "取得不可",
+    "zh-Hant": "不可用"
+  },
+  "内存占用  {0}\r\n": {
+    "en": "RAM use  {0}\r\n",
+    "ja": "使用率  {0}\r\n",
+    "zh-Hant": "記憶體佔用  {0}\r\n"
+  },
+  "进程数  {0}\r\n系统启动  {1}\r\n": {
+    "en": "Processes  {0}\r\nBoot  {1}\r\n",
+    "ja": "プロセス  {0}\r\n起動日時  {1}\r\n",
+    "zh-Hant": "程式數  {0}\r\n系統啟動  {1}\r\n"
+  },
+  "已运行  {0}天 {1}小时 {2}分\r\n": {
+    "en": "Uptime  {0}d {1}h {2}m\r\n",
+    "ja": "稼働時間  {0}日 {1}時 {2}分\r\n",
+    "zh-Hant": "已執行  {0}天 {1}小時 {2}分\r\n"
+  },
+  "电池  {0}\r\n温度  {1}": {
+    "en": "Battery  {0}\r\nTemp  {1}",
+    "ja": "バッテリー  {0}\r\n温度  {1}",
+    "zh-Hant": "電池  {0}\r\n溫度  {1}"
+  },
+  "共享路径不可用": {
+    "en": "Share unavailable",
+    "ja": "共有を利用できません",
+    "zh-Hant": "共用路徑不可用"
+  },
+  "选择共享后可浏览文件": {
+    "en": "Select a share to browse files.",
+    "ja": "共有を選択してください",
+    "zh-Hant": "選擇共用後可瀏覽檔案"
+  },
+  "{0} [链接]": {
+    "en": "{0} [link]",
+    "ja": "{0} [リンク]",
+    "zh-Hant": "{0} [連結]"
+  },
+  "选择下载位置": {
+    "en": "Save download as",
+    "ja": "ダウンロード先",
+    "zh-Hant": "選擇下載位置"
+  },
+  "选择要上传的文件": {
+    "en": "Choose a file to upload",
+    "ja": "アップロードするファイル",
+    "zh-Hant": "選擇要上傳的檔案"
+  },
+  "文件夹名称": {
+    "en": "Folder name",
+    "ja": "フォルダー名",
+    "zh-Hant": "資料夾名稱"
+  },
+  "请选择普通文件或文件夹。": {
+    "en": "Choose a regular file or folder.",
+    "ja": "通常のファイルかフォルダーを選択してください。",
+    "zh-Hant": "請選擇普通檔案或資料夾。"
+  },
+  "永久删除“{0}”？文件夹必须为空。": {
+    "en": "Permanently delete “{0}”? Folders must be empty.",
+    "ja": "「{0}」を完全に削除しますか？フォルダーは空である必要があります。",
+    "zh-Hant": "永久刪除「{0}」？資料夾必須為空。"
+  },
+  "确认删除": {
+    "en": "Delete permanently",
+    "ja": "削除の確認",
+    "zh-Hant": "確認刪除"
+  },
+  "新名称": {
+    "en": "New name",
+    "ja": "新しい名前",
+    "zh-Hant": "新名稱"
+  },
+  "复制支持单个文件。": {
+    "en": "Only files can be copied.",
+    "ja": "ファイルのみコピーできます。",
+    "zh-Hant": "複製支援單一檔案。"
+  },
+  "复制文件": {
+    "en": "Copy file",
+    "ja": "ファイルをコピー",
+    "zh-Hant": "複製檔案"
+  },
+  "移动项目": {
+    "en": "Move item",
+    "ja": "項目を移動",
+    "zh-Hant": "移動項目"
+  },
+  "请输入同一共享内的目标相对路径，用 / 分隔，并包含文件名。": {
+    "en": "Enter a path within this share, including the filename. Use / between folders.",
+    "ja": "同じ共有内の相対パスを / 区切りで、ファイル名を含めて入力してください。",
+    "zh-Hant": "請輸入同一共用內的目標相對路徑，用 / 分隔，並包含檔名。"
+  },
+  "副机正在复制文件。": {
+    "en": "Copying on agent…",
+    "ja": "子機でコピー中…",
+    "zh-Hant": "副機正在複製檔案。"
+  },
+  "操作完成。": {
+    "en": "Done.",
+    "ja": "完了しました。",
+    "zh-Hant": "操作完成。"
+  },
+  "本机共享已恢复。": {
+    "en": "Sharing resumed.",
+    "ja": "共有を再開しました。",
+    "zh-Hant": "本機共用已恢復。"
+  },
+  "请先在设置中切换为副机，再生成配对码。": {
+    "en": "Select agent mode in Settings to generate a code.",
+    "ja": "設定で子機に切り替えてください。",
+    "zh-Hant": "請先在設定中切換為副機，再生成配對碼。"
+  },
+  "配对码  {0}\r\n校验标记  {1}\r\n\r\n": {
+    "en": "Pairing code  {0}\r\nFingerprint  {1}\r\n\r\n",
+    "ja": "コード  {0}\r\n照合用の文字列  {1}\r\n\r\n",
+    "zh-Hant": "配對碼  {0}\r\n校驗標記  {1}\r\n\r\n"
+  },
+  "请在主机核对校验标记并输入配对码。安全起见，请保持此窗口打开直到配对完成。配对码 3 分钟内有效。": {
+    "en": "Verify the fingerprint on the host and enter the code. Keep this window open until paired. The code expires in 3 minutes.",
+    "ja": "親機で文字列を照合し、コードを入力してください。完了までこの画面を開いてください。有効期限は3分です。",
+    "zh-Hant": "請在主機核對校驗標記並輸入配對碼。安全起見，請保持此視窗開啟直到配對完成。配對碼 3 分鐘內有效。"
+  },
+  "副机配对": {
+    "en": "Pair agent",
+    "ja": "子機の登録",
+    "zh-Hant": "副機配對"
+  },
+  "请选择在线副机。": {
+    "en": "Select an online agent.",
+    "ja": "オンラインの子機を選択してください。",
+    "zh-Hant": "請選擇線上副機。"
+  },
+  "这是主机角色。请先将对方切换为副机。": {
+    "en": "This computer is a host. Switch it to agent mode first.",
+    "ja": "相手の端末を子機に設定してください。",
+    "zh-Hant": "這是主機角色。請先將對方切換為副機。"
+  },
+  "配对 {0}": {
+    "en": "Pair with {0}",
+    "ja": "{0} を登録",
+    "zh-Hant": "配對 {0}"
+  },
+  "校验标记\n{0}\n和副机屏幕上的标记完全一致时，输入副机配对码。": {
+    "en": "Fingerprint\n{0}\nEnter the agent code only if the fingerprints match.",
+    "ja": "照合用の文字列\n{0}\n子機と一致する場合のみコードを入力してください。",
+    "zh-Hant": "校驗標記\n{0}\n和副機螢幕上的標記完全一致時，輸入副機配對碼。"
+  },
+  "请输入 6 位数字配对码。": {
+    "en": "Enter a six-digit code.",
+    "ja": "6 桁のコードを入力してください。",
+    "zh-Hant": "請輸入 6 位數字配對碼。"
+  },
+  "已配对 {0}。": {
+    "en": "Paired with {0}.",
+    "ja": "{0} を登録しました。",
+    "zh-Hant": "已配對 {0}。"
+  },
+  "输入同一局域网内的副机 IPv4 地址。可追加 :端口。": {
+    "en": "Enter the agent’s LAN IPv4 address, optionally followed by :port.",
+    "ja": "同じ LAN の子機の IPv4 を入力します。:ポートも指定できます。",
+    "zh-Hant": "輸入同一區域網路內的副機 IPv4 位址。可追加 :連接埠。"
+  },
+  "IPv4 地址或端口无效。": {
+    "en": "Invalid IPv4 address or port.",
+    "ja": "IPv4 またはポートが無効です。",
+    "zh-Hant": "IPv4 位址或連接埠無效。"
+  },
+  "已找到副机。请选择配对设备。": {
+    "en": "Agent found. Select Pair.",
+    "ja": "子機を検出しました。ペアリングしてください。",
+    "zh-Hant": "已找到副機。請選擇配對裝置。"
+  },
+  "正在并发探测当前网段。": {
+    "en": "Scanning network…",
+    "ja": "ネットワークを検索中…",
+    "zh-Hant": "正在並發探測目前網段。"
+  },
+  "扫描结束：找到 {0} 台运行本软件的电脑，另有 {1} 台回应 Ping。": {
+    "en": "Found {0} LanBridge devices and {1} other ping replies.",
+    "ja": "端末 {0} 台とその他の Ping 応答 {1} 件を検出しました。",
+    "zh-Hant": "掃描結束：找到 {0} 臺執行本軟體的電腦，另有 {1} 臺回應 Ping。"
+  },
+  "请求{0} {1}？副机将显示 10 秒倒计时。": {
+    "en": "{0} — {1}? The agent will show a 10-second countdown.",
+    "ja": "{1} を「{0}」しますか？子機に10秒のカウントダウンを表示します。",
+    "zh-Hant": "請求{0} {1}？副機將顯示 10 秒倒數計時。"
+  },
+  "确认电源操作": {
+    "en": "Confirm power action",
+    "ja": "電源操作の確認",
+    "zh-Hant": "確認電源操作"
+  },
+  "再次确认{0}": {
+    "en": "Confirm {0}",
+    "ja": "{0} の確認",
+    "zh-Hant": "再次確認{0}"
+  },
+  "请输入“{0}”确认。": {
+    "en": "Type “{0}” to confirm.",
+    "ja": "確認のため「{0}」と入力してください。",
+    "zh-Hant": "請輸入「{0}」確認。"
+  },
+  "副机已接受指令。": {
+    "en": "Request accepted.",
+    "ja": "要求を受け付けました。",
+    "zh-Hant": "副機已接受指令。"
+  },
+  "请先配对，以保存副机的物理网卡 MAC。": {
+    "en": "Pair first to save the agent’s MAC address.",
+    "ja": "先にペアリングし、MAC アドレスを保存してください。",
+    "zh-Hant": "請先配對，以儲存副機的實體網路卡 MAC。"
+  },
+  "唤醒包已发送给 {0}（{1}）。请等待设备上线。": {
+    "en": "Wake packet sent to {0} ({1}). Waiting for device.",
+    "ja": "{0}（{1}）に起動パケットを送信しました。",
+    "zh-Hant": "喚醒封包已發送給 {0}（{1}）。請等待裝置上線。"
+  },
+  "邻机 · 局域网共享 · {0}": {
+    "en": "LanBridge · LAN sharing · {0}",
+    "ja": "LanBridge · LAN 共有 · {0}",
+    "zh-Hant": "鄰機 · 區域網路共用 · {0}"
+  },
+  "传输历史 · 最近 100 条": {
+    "en": "Transfers · Last 100",
+    "ja": "転送履歴 · 最新100件",
+    "zh-Hant": "傳輸歷史 · 最近 100 條"
+  },
+  "完成时间": {
+    "en": "Finished",
+    "ja": "完了日時",
+    "zh-Hant": "完成時間"
+  },
+  "已传输": {
+    "en": "Transferred",
+    "ja": "転送済み",
+    "zh-Hant": "已傳輸"
+  },
+  "结果": {
+    "en": "Result",
+    "ja": "結果",
+    "zh-Hant": "結果"
+  },
+  "完成": {
+    "en": "Complete",
+    "ja": "完了",
+    "zh-Hant": "完成"
+  },
+  "{0}/秒": {
+    "en": "{0}/s",
+    "ja": "{0}/秒",
+    "zh-Hant": "{0}/秒"
+  },
+  "正在连接": {
+    "en": "Connecting",
+    "ja": "接続中",
+    "zh-Hant": "正在連線"
+  },
+  "{0}  [{1}]": {
+    "en": "{0}  [{1}]",
+    "ja": "{0}  [{1}]",
+    "zh-Hant": "{0}  [{1}]"
+  },
+  "可用 {0}，共 {1}": {
+    "en": "{0} free of {1}",
+    "ja": "空き {0} / 合計 {1}",
+    "zh-Hant": "可用 {0}，共 {1}"
+  },
+  "副机界面正在退出。": {
+    "en": "Agent closing.",
+    "ja": "子機を終了中です。",
+    "zh-Hant": "副機介面正在結束。"
+  },
+  "当前没有倒计时。": {
+    "en": "No countdown active.",
+    "ja": "カウントダウンはありません。",
+    "zh-Hant": "目前沒有倒數計時。"
+  },
+  "已取消倒计时。": {
+    "en": "Countdown canceled.",
+    "ja": "カウントダウンを中止しました。",
+    "zh-Hant": "已取消倒數計時。"
+  },
+  "已请求锁定副机。": {
+    "en": "Lock requested.",
+    "ja": "ロックを要求しました。",
+    "zh-Hant": "已請求鎖定副機。"
+  },
+  "副机已有一个电源操作正在倒计时。": {
+    "en": "Countdown already active.",
+    "ja": "カウントダウン中です。",
+    "zh-Hant": "副機已有一個電源操作正在倒數計時。"
+  },
+  "副机有文件传输，请在传输结束后再试。": {
+    "en": "Transfer active. Try again when complete.",
+    "ja": "転送完了後に再試行してください。",
+    "zh-Hant": "副機有檔案傳輸，請在傳輸結束後再試。"
+  },
+  "远程": {
+    "en": "Remote",
+    "ja": "遠隔",
+    "zh-Hant": "遠端"
+  },
+  "副机已接受睡眠请求。": {
+    "en": "Sleep request accepted.",
+    "ja": "スリープ要求を受け付けました。",
+    "zh-Hant": "副機已接受睡眠請求。"
+  },
+  "副机已开始 10 秒倒计时，可在任一端取消。": {
+    "en": "10-second countdown started. Cancel on either device.",
+    "ja": "10 秒後に実行します。どちらの端末でも中止できます。",
+    "zh-Hant": "副機已開始 10 秒倒數計時，可在任一端取消。"
+  },
+  "副机电源操作": {
+    "en": "Power action",
+    "ja": "電源操作",
+    "zh-Hant": "副機電源操作"
+  },
+  "10 秒后执行电源操作": {
+    "en": "Power action in 10 seconds",
+    "ja": "10 秒後に実行",
+    "zh-Hant": "10 秒後執行電源操作"
+  },
+  "取消操作": {
+    "en": "Cancel",
+    "ja": "中止",
+    "zh-Hant": "取消操作"
+  },
+  "副机将在 {0} 秒后{1}": {
+    "en": "{1} in {0} seconds",
+    "ja": "{0} 秒後に{1}",
+    "zh-Hant": "副機將在 {0} 秒後{1}"
+  },
+  "系统未启动电源命令。": {
+    "en": "Windows could not start the power command.",
+    "ja": "電源コマンドを起動できません。",
+    "zh-Hant": "系統未啟動電源命令。"
+  },
+  "电源操作失败（Windows {0}）。": {
+    "en": "Power action failed (Windows {0}).",
+    "ja": "電源操作失敗（Windows {0}）。",
+    "zh-Hant": "電源操作失敗（Windows {0}）。"
+  },
+  "Windows 拒绝电源操作，错误码 {0}。": {
+    "en": "Windows denied the request (error {0}).",
+    "ja": "Windows に拒否されました（{0}）。",
+    "zh-Hant": "Windows 拒絕電源操作，錯誤碼 {0}。"
+  },
+  "电源操作失败：{0}": {
+    "en": "Power action failed: {0}",
+    "ja": "電源操作失敗：{0}",
+    "zh-Hant": "電源操作失敗：{0}"
+  },
+  "电源操作失败，请检查本机 Windows 电源权限和日志。": {
+    "en": "Power action failed. Check Windows permissions and logs.",
+    "ja": "電源操作に失敗しました。権限とログを確認してください。",
+    "zh-Hant": "電源操作失敗，請檢查本機 Windows 電源權限和記錄。"
+  },
+  "{0}睡眠：Windows 拒绝睡眠。": {
+    "en": "{0} sleep denied by Windows.",
+    "ja": "Windows が {0} スリープを拒否しました。",
+    "zh-Hant": "{0}睡眠：Windows 拒絕睡眠。"
+  },
+  "Windows 拒绝睡眠，请检查电源权限和系统支持的睡眠状态。": {
+    "en": "Windows denied sleep. Check permissions and supported sleep states.",
+    "ja": "Windows がスリープを拒否しました。権限と対応状況を確認してください。",
+    "zh-Hant": "Windows 拒絕睡眠，請檢查電源權限和系統支援的睡眠狀態。"
+  },
+  "{0}睡眠失败：{1}": {
+    "en": "{0} sleep failed: {1}",
+    "ja": "{0} スリープ失敗：{1}",
+    "zh-Hant": "{0}睡眠失敗：{1}"
+  },
+  "找不到应用程序路径。": {
+    "en": "Application path missing.",
+    "ja": "アプリのパスがありません。",
+    "zh-Hant": "找不到應用程式路徑。"
+  },
+  "邻机已在运行。请从 Windows 系统托盘打开。": {
+    "en": "LanBridge is running. Open it from the system tray.",
+    "ja": "LanBridge は実行中です。トレイから開いてください。",
+    "zh-Hant": "鄰機已在執行。請從 Windows 系統匣開啟。"
+  },
+  "界面错误：{0} {1}": {
+    "en": "UI error: {0} {1}",
+    "ja": "画面エラー：{0} {1}",
+    "zh-Hant": "介面錯誤：{0} {1}"
+  },
+  "启动失败。\r\n{0}\r\n\r\n请检查 %APPDATA%\\LanBridge 下的配置和数据权限。": {
+    "en": "Startup failed.\r\n{0}\r\n\r\nCheck settings and permissions in %APPDATA%\\LanBridge.",
+    "ja": "起動失敗。\r\n{0}\r\n\r\n%APPDATA%\\LanBridge の設定と権限を確認してください。",
+    "zh-Hant": "啟動失敗。\r\n{0}\r\n\r\n請檢查 %APPDATA%\\LanBridge 下的設定和資料權限。"
+  },
+  "消息过大。": {
+    "en": "Message too large.",
+    "ja": "メッセージが大きすぎます。",
+    "zh-Hant": "訊息過大。"
+  },
+  "消息长度无效。": {
+    "en": "Invalid message size.",
+    "ja": "メッセージ長が無効です。",
+    "zh-Hant": "訊息長度無效。"
+  },
+  "副机拒绝请求。": {
+    "en": "Request denied.",
+    "ja": "拒否されました。",
+    "zh-Hant": "副機拒絕請求。"
+  },
+  "文件传输未完成，连接已断开。": {
+    "en": "Connection lost before completion.",
+    "ja": "転送中に接続が切れました。",
+    "zh-Hant": "檔案傳輸未完成，連線已斷開。"
+  },
+  "加密连接失败或设备身份已变更。请核对设备后重新配对。": {
+    "en": "TLS failed or identity changed. Verify and pair again.",
+    "ja": "TLS エラーまたは端末情報の変更です。確認後に再登録してください。",
+    "zh-Hant": "加密連線失敗或裝置身分已變更。請核對裝置後重新配對。"
+  },
+  "操作超时或已取消。请检查连接后重试。": {
+    "en": "Timed out or canceled. Check the connection.",
+    "ja": "時間切れまたは中止。接続を確認してください。",
+    "zh-Hant": "操作逾時或已取消。請檢查連線後重試。"
+  },
+  "对方端口拒绝连接。请检查软件、端口和防火墙。": {
+    "en": "Connection refused. Check the app, port and firewall.",
+    "ja": "接続拒否。アプリ、ポート、ファイアウォールを確認してください。",
+    "zh-Hant": "對方連接埠拒絕連線。請檢查軟體、連接埠和防火牆。"
+  },
+  "网络不可用。请检查两台电脑的网络和防火墙。": {
+    "en": "Network unavailable. Check both devices and firewalls.",
+    "ja": "両端末のネットワークとファイアウォールを確認してください。",
+    "zh-Hant": "網路不可用。請檢查兩臺電腦的網路和防火牆。"
+  },
+  "对方已断开连接。": {
+    "en": "Peer disconnected.",
+    "ja": "接続が切れました。",
+    "zh-Hant": "對方已斷開連線。"
+  },
+  "没有权限。请检查配对、共享权限和本机文件权限。": {
+    "en": "Access denied. Check pairing, share and file permissions.",
+    "ja": "ペアリング、共有、ファイル権限を確認してください。",
+    "zh-Hant": "沒有權限。請檢查配對、共用權限和本機檔案權限。"
+  },
+  "操作失败（{0}）。": {
+    "en": "Operation failed ({0}).",
+    "ja": "操作失敗（{0}）。",
+    "zh-Hant": "操作失敗（{0}）。"
+  },
+  "设备地址不在当前局域网内，或本机网络尚未就绪。": {
+    "en": "Device outside this LAN or network unavailable.",
+    "ja": "端末が LAN 外かネットワークが利用できません。",
+    "zh-Hant": "裝置位址不在目前區域網路內，或本機網路尚未就緒。"
+  },
+  "对方协议不兼容。": {
+    "en": "Incompatible protocol.",
+    "ja": "互換性のないプロトコルです。",
+    "zh-Hant": "對方通訊協定不相容。"
+  },
+  "设备身份已变更。": {
+    "en": "Device identity changed.",
+    "ja": "端末情報が変更されました。",
+    "zh-Hant": "裝置身分已變更。"
+  },
+  "请先配对此设备。": {
+    "en": "Pair this device first.",
+    "ja": "先にペアリングしてください。",
+    "zh-Hant": "請先配對此裝置。"
+  },
+  "设备身份已变更。请核对后重新配对。": {
+    "en": "Identity changed. Verify and pair again.",
+    "ja": "端末情報が変更されました。確認して再登録してください。",
+    "zh-Hant": "裝置身分已變更。請核對後重新配對。"
+  },
+  "文件名或路径无效。": {
+    "en": "Invalid name or path.",
+    "ja": "名前またはパスが無効です。",
+    "zh-Hant": "檔名或路徑無效。"
+  },
+  "请选择带盘符的本地文件夹。": {
+    "en": "Select a local drive or folder.",
+    "ja": "ローカルドライブかフォルダーを選択してください。",
+    "zh-Hant": "請選擇帶磁碟機代號的本機資料夾。"
+  },
+  "无法识别此路径所在的本地卷。": {
+    "en": "Cannot identify local volume.",
+    "ja": "ボリュームを識別できません。",
+    "zh-Hant": "無法識別此路徑所在的本機卷。"
+  },
+  "分页位置无效。": {
+    "en": "Invalid page offset.",
+    "ja": "ページ位置が無効です。",
+    "zh-Hant": "分頁位置無效。"
+  },
+  "路径过长。": {
+    "en": "Path too long.",
+    "ja": "パスが長すぎます。",
+    "zh-Hant": "路徑過長。"
+  },
+  "共享路径不可用。卷已更换时请在副机重新绑定。": {
+    "en": "Share unavailable. Relink if the volume changed.",
+    "ja": "共有を利用できません。ボリューム変更時は再指定してください。",
+    "zh-Hant": "共用路徑不可用。卷已更換時請在副機重新繫結。"
+  },
+  "共享卷已更换。": {
+    "en": "Shared volume changed.",
+    "ja": "共有ボリュームが変更されました。",
+    "zh-Hant": "共用卷已更換。"
+  },
+  "请选择共享内的项目。": {
+    "en": "Select an item inside the share.",
+    "ja": "共有内の項目を選択してください。",
+    "zh-Hant": "請選擇共用內的項目。"
+  },
+  "程序数据目录无法远程访问。": {
+    "en": "Remote access to application data is blocked.",
+    "ja": "アプリデータに遠隔アクセスできません。",
+    "zh-Hant": "程式資料目錄無法遠端存取。"
+  },
+  "程序数据目录无法远程修改。": {
+    "en": "Remote changes to application data are blocked.",
+    "ja": "アプリデータを遠隔変更できません。",
+    "zh-Hant": "程式資料目錄無法遠端修改。"
+  },
+  "数据为空。": {
+    "en": "Empty data.",
+    "ja": "データが空です。",
+    "zh-Hant": "資料為空。"
+  },
+  "配置文件过大。": {
+    "en": "Settings file too large.",
+    "ja": "設定ファイルが大きすぎます。",
+    "zh-Hant": "設定檔過大。"
+  },
+  "配置无效。请检查端口、定时时间和配置格式。": {
+    "en": "Invalid settings. Check ports, times and format.",
+    "ja": "ポート、時刻、設定の形式を確認してください。",
+    "zh-Hant": "設定無效。請檢查連接埠、定時時間和設定格式。"
+  },
+  "共享配置无效。请使用本地盘符和有效的共享名称。": {
+    "en": "Invalid share. Check local paths and names.",
+    "ja": "共有名とローカルパスを確認してください。",
+    "zh-Hant": "共用設定無效。請使用本機磁碟機代號和有效的共用名稱。"
+  },
+  "信任列表格式无效。": {
+    "en": "Invalid trust list.",
+    "ja": "信頼リストが無効です。",
+    "zh-Hant": "信任清單格式無效。"
+  },
+  "未找到物理网卡。请启用一个有线或无线网卡后再启动。": {
+    "en": "Enable a physical Ethernet or Wi-Fi adapter and restart.",
+    "ja": "有線または無線 LAN を有効にして再起動してください。",
+    "zh-Hant": "未找到實體網路卡。請啟用一個有線或無線網路卡後再啟動。"
+  },
+  "设备身份文件无效。": {
+    "en": "Invalid identity file.",
+    "ja": "端末情報ファイルが無効です。",
+    "zh-Hant": "裝置身分檔案無效。"
+  },
+  "设备私钥不可用。": {
+    "en": "Device key unavailable.",
+    "ja": "端末鍵を使用できません。",
+    "zh-Hant": "裝置私鑰不可用。"
+  },
+  "设备": {
+    "en": "Device",
+    "ja": "端末",
+    "zh-Hant": "裝置"
+  },
+  "传输中": {
+    "en": "Transferring",
+    "ja": "転送中",
+    "zh-Hant": "傳輸中"
+  },
+  "已暂停": {
+    "en": "Paused",
+    "ja": "一時停止中",
+    "zh-Hant": "已暫停"
+  },
+  "程序正在退出。": {
+    "en": "Closing application.",
+    "ja": "アプリを終了中です。",
+    "zh-Hant": "程式正在結束。"
+  },
+  "最多同时传输 4 个文件。": {
+    "en": "Up to four concurrent transfers.",
+    "ja": "同時転送は4件までです。",
+    "zh-Hant": "最多同時傳輸 4 個檔案。"
+  },
+  "目标文件已存在。请选择不同的文件名。": {
+    "en": "File exists. Choose another name.",
+    "ja": "同名ファイルがあります。別名を指定してください。",
+    "zh-Hant": "目標檔案已存在。請選擇不同的檔名。"
+  },
+  "远程文件大小无效。": {
+    "en": "Invalid remote file size.",
+    "ja": "ファイルサイズが無効です。",
+    "zh-Hant": "遠端檔案大小無效。"
+  },
+  "已取消": {
+    "en": "Canceled",
+    "ja": "中止済み",
+    "zh-Hant": "已取消"
+  },
+  "失败：{0}": {
+    "en": "Failed: {0}",
+    "ja": "失敗：{0}",
+    "zh-Hant": "失敗：{0}"
+  },
+  "清理下载临时文件：{0}": {
+    "en": "Cleaning partial download: {0}",
+    "ja": "一時ファイル削除：{0}",
+    "zh-Hant": "清理下載暫存檔案：{0}"
+  },
+  "记录传输：{0}": {
+    "en": "Transfer log: {0}",
+    "ja": "転送記録：{0}",
+    "zh-Hant": "記錄傳輸：{0}"
+  },
+  "可移动": {
+    "en": "Removable",
+    "ja": "外付け",
+    "zh-Hant": "可移動"
+  },
+  "光驱": {
+    "en": "Optical",
+    "ja": "光学",
+    "zh-Hant": "光碟機"
+  },
+  "类型不可用": {
+    "en": "Unknown",
+    "ja": "不明",
+    "zh-Hant": "類型不可用"
+  },
+  "路径不可用或被占用（Windows {0}）。": {
+    "en": "Path unavailable or in use (Windows {0}).",
+    "ja": "パスが無効または使用中（Windows {0}）。",
+    "zh-Hant": "路徑不可用或被佔用（Windows {0}）。"
+  },
+  "此操作需要普通文件或文件夹。链接、挂载点和硬链接不可共享。": {
+    "en": "Choose a regular file or folder. Links and mount points are blocked.",
+    "ja": "通常の項目を指定してください。リンクとマウントポイントは使用できません。",
+    "zh-Hant": "此操作需要普通檔案或資料夾。連結、掛載點和硬連結不可共用。"
+  },
+  "语言（重启生效）": {
+    "en": "Language (restart required)",
+    "ja": "言語（再起動後に反映）",
+    "zh-Hant": "語言（重新啟動後生效）"
+  },
+  "自动": {
+    "en": "System default",
+    "ja": "システム設定",
+    "zh-Hant": "跟隨系統"
+  },
+  "请从托盘退出并重新打开邻机以切换语言。": {
+    "en": "Quit from the system tray and reopen LanBridge to change languages.",
+    "ja": "トレイから終了し、再起動すると言語が変わります。",
+    "zh-Hant": "請從系統匣結束並重新開啟鄰機以切換語言。"
+  }
+}

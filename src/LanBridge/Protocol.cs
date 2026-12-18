@@ -31,7 +31,7 @@ internal static class Wire
     public static async Task Send<T>(Stream stream, T value, CancellationToken token)
     {
         byte[] payload = Codec.Encode(value);
-        if (payload.Length > MaxFrame) throw new InvalidDataException("消息过大。");
+        if (payload.Length > MaxFrame) throw new InvalidDataException(Lang.T("消息过大。"));
         byte[] size = new byte[4];
         BinaryPrimitives.WriteInt32BigEndian(size, payload.Length);
         await stream.WriteAsync(size, token).ConfigureAwait(false);
@@ -42,7 +42,7 @@ internal static class Wire
         byte[] size = new byte[4];
         await stream.ReadExactlyAsync(size, token).ConfigureAwait(false);
         int bytes = BinaryPrimitives.ReadInt32BigEndian(size);
-        if (bytes is < 2 or > MaxFrame) throw new InvalidDataException("消息长度无效。");
+        if (bytes is < 2 or > MaxFrame) throw new InvalidDataException(Lang.T("消息长度无效。"));
         byte[] payload = new byte[bytes];
         await stream.ReadExactlyAsync(payload, token).ConfigureAwait(false);
         return Codec.Decode<T>(payload);
@@ -68,7 +68,7 @@ internal static class Wire
                 if (beforeChunk is not null) await beforeChunk(token).ConfigureAwait(false);
                 deadline.CancelAfter(timeout ?? TimeSpan.FromMinutes(10));
                 int bytes = await source.ReadAsync(buffer.AsMemory(0, (int)Math.Min(remaining, BufferSize)), deadline.Token).ConfigureAwait(false);
-                if (bytes == 0) throw new EndOfStreamException("文件传输未完成，连接已断开。");
+                if (bytes == 0) throw new EndOfStreamException(Lang.T("文件传输未完成，连接已断开。"));
                 deadline.CancelAfter(Timeout.InfiniteTimeSpan);
                 if (beforeChunk is not null) await beforeChunk(token).ConfigureAwait(false);
                 deadline.CancelAfter(timeout ?? TimeSpan.FromMinutes(10));
@@ -83,16 +83,16 @@ internal static class Wire
 
     public static string PublicMessage(Exception e) => e switch
     {
-        RemoteException => e.Message,
-        AuthenticationException => "加密连接失败或设备身份已变更。请核对设备后重新配对。",
-        OperationCanceledException => "操作超时或已取消。请检查连接后重试。",
-        SocketException { SocketErrorCode: SocketError.ConnectionRefused } => "对方端口拒绝连接。请检查软件、端口和防火墙。",
-        SocketException => "网络不可用。请检查两台电脑的网络和防火墙。",
-        EndOfStreamException => "对方已断开连接。",
-        UnauthorizedAccessException => "没有权限。请检查配对、共享权限和本机文件权限。",
+        RemoteException => Lang.T(e.Message),
+        AuthenticationException => Lang.T("加密连接失败或设备身份已变更。请核对设备后重新配对。"),
+        OperationCanceledException => Lang.T("操作超时或已取消。请检查连接后重试。"),
+        SocketException { SocketErrorCode: SocketError.ConnectionRefused } => Lang.T("对方端口拒绝连接。请检查软件、端口和防火墙。"),
+        SocketException => Lang.T("网络不可用。请检查两台电脑的网络和防火墙。"),
+        EndOfStreamException => Lang.T("对方已断开连接。"),
+        UnauthorizedAccessException => Lang.T("没有权限。请检查配对、共享权限和本机文件权限。"),
         IOException => e.Message,
         ArgumentException or InvalidOperationException => e.Message,
-        _ => $"操作失败（{e.GetType().Name}）。"
+        _ => Lang.T("操作失败（{0}）。", e.GetType().Name)
     };
 }
 internal sealed class RemoteException(string message) : IOException(message);
@@ -140,7 +140,7 @@ internal sealed class RemoteClient(Identity identity, State state, Func<NetworkP
     {
         var network = local();
         if (network is null || !network.Contains(address))
-            throw new IOException("设备地址不在当前局域网内，或本机网络尚未就绪。");
+            throw new IOException(Lang.T("设备地址不在当前局域网内，或本机网络尚未就绪。"));
         var tcp = new TcpClient(new IPEndPoint(network.Address, 0)) { NoDelay = true };
         SslStream? stream = null;
         try
@@ -163,7 +163,7 @@ internal sealed class RemoteClient(Identity identity, State state, Func<NetworkP
             }, token).ConfigureAwait(false);
             var hello = await Wire.Receive<Greeting>(stream, token).ConfigureAwait(false);
             if (hello.Device is null || !hello.Device.Valid() || hello.Challenge is not { Length: 32 })
-                throw new InvalidDataException("对方协议不兼容。");
+                throw new InvalidDataException(Lang.T("对方协议不兼容。"));
             return new(tcp, stream, hello, key);
         }
         catch

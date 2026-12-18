@@ -79,8 +79,8 @@ internal sealed class Transfers(LanService service, State state) : IAsyncDisposa
 
     public TransferJob Start(Device device, string share, string remotePath, string localPath, bool upload)
     {
-        if (stopping) throw new InvalidOperationException("程序正在退出。");
-        if (Active >= 4) throw new InvalidOperationException("最多同时传输 4 个文件。");
+        if (stopping) throw new InvalidOperationException(Lang.T("程序正在退出。"));
+        if (Active >= 4) throw new InvalidOperationException(Lang.T("最多同时传输 4 个文件。"));
         while (tasks.Count >= 30)
         {
             int old = tasks.FindIndex(x => x.Task.IsCompleted);
@@ -120,11 +120,11 @@ internal sealed class Transfers(LanService service, State state) : IAsyncDisposa
             }
             else
             {
-                if (File.Exists(localPath)) throw new IOException("目标文件已存在。请选择不同的文件名。");
+                if (File.Exists(localPath)) throw new IOException(Lang.T("目标文件已存在。请选择不同的文件名。"));
                 await Wire.Send(channel.Stream, new Request("download", share, remotePath), command.Token).ConfigureAwait(false);
                 var ready = await Wire.GetReply(channel.Stream, command.Token).ConfigureAwait(false);
                 command.CancelAfter(Timeout.InfiniteTimeSpan);
-                if (ready.Size < 0) throw new IOException("远程文件大小无效。");
+                if (ready.Size < 0) throw new IOException(Lang.T("远程文件大小无效。"));
                 job.Start(ready.Size);
                 temporary = Path.Combine(Path.GetDirectoryName(localPath)!, $"{ShareFiles.TemporaryPrefix}{Guid.NewGuid():N}.part");
                 using (var file = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None,

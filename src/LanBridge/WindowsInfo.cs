@@ -108,13 +108,13 @@ internal static class WindowsInfo
         {
             int error = Marshal.GetLastWin32Error();
             handle.Dispose();
-            throw new IOException($"路径不可用或被占用（Windows {error}）。");
+            throw new IOException(Lang.T("路径不可用或被占用（Windows {0}）。", error));
         }
         if (!GetFileInformationByHandle(handle, out var info) || (info.Attributes & 0x400) != 0
             || ((info.Attributes & 0x10) != 0) != directory || (!directory && info.Links != 1))
         {
             handle.Dispose();
-            throw new IOException("此操作需要普通文件或文件夹。链接、挂载点和硬链接不可共享。");
+            throw new IOException(Lang.T("此操作需要普通文件或文件夹。链接、挂载点和硬链接不可共享。"));
         }
         return handle;
     }

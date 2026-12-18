@@ -41,6 +41,16 @@ internal static class SelfTest
         string hostRoot = Directory.CreateDirectory(Path.Combine(root, "host")).FullName;
         string agentRoot = Directory.CreateDirectory(Path.Combine(root, "agent")).FullName;
         var host = new State(hostRoot);
+        foreach (var (locale, title) in new[] { ("zh-Hans", "设置"), ("zh-Hant", "設定"), ("en", "Settings"), ("ja", "設定") })
+        {
+            host.Update(s => s with { Language = locale });
+            Lang.Select(new State(hostRoot).Current.Language);
+            Check(Lang.T("设置") == title, locale);
+            Check(Lang.T("已配对 {0}。", "测试{A}").Contains("测试{A}"), "保留设备名");
+            Check(Lang.T("副机将在 {0} 秒后{1}", 10, "X").Contains("10"), "倒计时");
+        }
+        Lang.Select("");
+        rows.Add("PASS · 四种语言、语言保存、设备名和倒计时格式");
         var agent = new State(agentRoot);
         var open = ShareFiles.Add(source, "研发共享", true);
         var readOnly = ShareFiles.Add(readOnlyPath, "只读", false);

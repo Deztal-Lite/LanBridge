@@ -26,15 +26,15 @@ internal static class ShareFiles
         if (string.IsNullOrEmpty(name) || name.Length > 255 || name.EndsWith('.') || name.EndsWith(' ')
             || name.StartsWith(TemporaryPrefix, StringComparison.OrdinalIgnoreCase)
             || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || Reserved.Contains(name.Split('.')[0].TrimEnd()))
-            throw new IOException("文件名或路径无效。");
+            throw new IOException(Lang.T("文件名或路径无效。"));
         return name;
     }
     public static Share Add(string directory, string name, bool writable)
     {
         string path = Path.TrimEndingDirectorySeparator(Path.GetFullPath(directory));
-        if (!IsLocal(path)) throw new IOException("请选择带盘符的本地文件夹。");
+        if (!IsLocal(path)) throw new IOException(Lang.T("请选择带盘符的本地文件夹。"));
         string? volume = WindowsInfo.Volume(path);
-        if (volume is null) throw new IOException("无法识别此路径所在的本地卷。");
+        if (volume is null) throw new IOException(Lang.T("无法识别此路径所在的本地卷。"));
         var share = new Share(Guid.NewGuid().ToString("D"), name, path, writable, volume);
         using var check = Resolve(share, "", false, true);
         return share;
@@ -46,7 +46,7 @@ internal static class ShareFiles
     }
     public static FilePage List(Share share, string relative, int offset)
     {
-        if (offset < 0 || offset > 10_000_000) throw new IOException("分页位置无效。");
+        if (offset < 0 || offset > 10_000_000) throw new IOException(Lang.T("分页位置无效。"));
         using var path = Resolve(share, relative, false, true);
         var files = new List<FileEntry>(201);
         int index = 0;
@@ -70,11 +70,11 @@ internal static class ShareFiles
     public static PathLease Resolve(Share share, string relative, bool forWrite, bool directory,
         bool allowNew = false, bool pinLast = true)
     {
-        if (forWrite && !share.Writable) throw new UnauthorizedAccessException("该共享为只读。");
-        if (relative.Length > 4096) throw new IOException("路径过长。");
+        if (forWrite && !share.Writable) throw new UnauthorizedAccessException(Lang.T("该共享为只读。"));
+        if (relative.Length > 4096) throw new IOException(Lang.T("路径过长。"));
         string fullRoot = Path.TrimEndingDirectorySeparator(Path.GetFullPath(share.Path));
         if (!IsLocal(fullRoot) || !string.Equals(WindowsInfo.Volume(fullRoot), share.Volume, StringComparison.OrdinalIgnoreCase))
-            throw new IOException("共享路径不可用。卷已更换时请在副机重新绑定。");
+            throw new IOException(Lang.T("共享路径不可用。卷已更换时请在副机重新绑定。"));
         string root = Path.GetPathRoot(fullRoot)!;
         string[] rootParts = fullRoot[root.Length..].Split('\\', StringSplitOptions.RemoveEmptyEntries);
         string[] parts = relative.Length == 0 ? [] : relative.Split('/');
@@ -83,17 +83,17 @@ internal static class ShareFiles
         {
             lease.Handles.Add(WindowsInfo.PinPath(root, true));
             if (!string.Equals(WindowsInfo.Volume(fullRoot), share.Volume, StringComparison.OrdinalIgnoreCase))
-                throw new IOException("共享卷已更换。");
+                throw new IOException(Lang.T("共享卷已更换。"));
             foreach (string part in rootParts)
             {
                 lease.Full = Path.Combine(lease.Full, Part(part));
                 lease.Handles.Add(WindowsInfo.PinPath(lease.Full, true));
             }
-            if (parts.Length == 0 && (!directory || allowNew)) throw new IOException("请选择共享内的项目。");
+            if (parts.Length == 0 && (!directory || allowNew)) throw new IOException(Lang.T("请选择共享内的项目。"));
             for (int i = 0; i < parts.Length; i++)
             {
                 lease.Full = Path.Combine(lease.Full, Part(parts[i]));
-                if (InPath(lease.Full, DataPath)) throw new UnauthorizedAccessException("程序数据目录无法远程访问。");
+                if (InPath(lease.Full, DataPath)) throw new UnauthorizedAccessException(Lang.T("程序数据目录无法远程访问。"));
                 bool last = i == parts.Length - 1;
                 if (last && allowNew) break;
                 var handle = WindowsInfo.PinPath(lease.Full, !last || directory);
@@ -101,7 +101,7 @@ internal static class ShareFiles
                 else lease.Handles.Add(handle);
             }
             if (InPath(lease.Full, DataPath) || (forWrite && directory && InPath(DataPath, lease.Full)))
-                throw new UnauthorizedAccessException("程序数据目录无法远程修改。");
+                throw new UnauthorizedAccessException(Lang.T("程序数据目录无法远程修改。"));
             return lease;
         }
         catch

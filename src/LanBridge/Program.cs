@@ -16,17 +16,18 @@ internal static class Program
         using var mutex = new Mutex(true, @"Local\LanBridge-" + user.User?.Value, out bool owns);
         if (!owns)
         {
-            if (!silent) MessageBox.Show("邻机已在运行。请从 Windows 系统托盘打开。", "邻机", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            if (!silent) MessageBox.Show(Lang.T("邻机已在运行。请从 Windows 系统托盘打开。"), Lang.T("邻机"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             return 0;
         }
         try
         {
             string root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "LanBridge");
             var state = new State(root);
+            Lang.Select(state.Current.Language);
             Application.ThreadException += (_, args) =>
             {
                 state.Log($"界面错误：{args.Exception.GetType().Name} {args.Exception.Message}");
-                MessageBox.Show(Wire.PublicMessage(args.Exception), "邻机", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(Wire.PublicMessage(args.Exception), Lang.T("邻机"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             };
             if (args.Contains("--agent", StringComparer.OrdinalIgnoreCase) && !state.Current.Agent)
                 state.Update(s => s with { Agent = true });
@@ -40,8 +41,8 @@ internal static class Program
         }
         catch (Exception e)
         {
-            MessageBox.Show($"启动失败。\r\n{Wire.PublicMessage(e)}\r\n\r\n请检查 %APPDATA%\\LanBridge 下的配置和数据权限。",
-                "邻机", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(Lang.T("启动失败。\r\n{0}\r\n\r\n请检查 %APPDATA%\\LanBridge 下的配置和数据权限。", Wire.PublicMessage(e)),
+                Lang.T("邻机"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             return 1;
         }
     }
