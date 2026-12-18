@@ -14,12 +14,6 @@ LanBridge transfers files directly between two Windows PCs on the same local net
 
 Closing the window minimizes LanBridge to the system tray. To exit completely, right-click its tray icon and select **Quit**.
 
-## Change the interface language
-
-LanBridge supports Simplified Chinese, Traditional Chinese, English, and Japanese. On first launch it follows the Windows display language and falls back to English. To change it, pick a language in the first row of **Settings**, save, select **Quit** in the tray, then reopen LanBridge. Each PC can use a different language. An upgrade keeps existing pairings and shares.
-
-Windows dialogs and system errors may still use your Windows language. Some older transfer logs may retain their original language.
-
 ## Can't find the other PC?
 
 - Check that both PCs are on the same trusted network and that Windows marks it as **Private**.
@@ -36,7 +30,7 @@ Install the .NET 9 SDK on Windows, then run this in the repository root:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ~~~
 
-Open `dist\LanBridge.exe`. The first build may download runtime components. See the [test checklist (Chinese)](验收清单.md) for the self-test command and two-PC acceptance checks. To edit translations, update [Languages.json](src/LanBridge/Languages.json) and preserve placeholders such as `{0}` and line breaks.
+Open `dist\LanBridge.exe`. The first build may download runtime components. See the [test checklist (Chinese)](验收清单.md) for the self-test command and two-PC acceptance checks.
 
 ## Good to know
 

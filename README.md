@@ -6,17 +6,6 @@
 
 **直接使用：** 到 [GitHub Releases](https://github.com/Deztal-Lite/LanBridge/releases) 下载 Windows x64 ZIP，解压后打开 `dist\LanBridge.exe`。
 
-## 界面语言 · Language · 語言 · 言語
-
-首次启动跟随 Windows 显示语言，支持简体中文、繁體中文、English 和日本語。其他系统语言默认用英语。两端独立选择，升级保留已有配对和共享。
-
-- 简体中文 · 在「设置」第一行选择语言并保存。在系统托盘右键点「退出」，再打开程序。
-- 繁體中文 · 在「設定」第一列選擇語言並儲存。在系統匣按右鍵選「結束」，再開啟程式。
-- English · Choose a language in the first row of Settings and save. Select Quit from the system tray, then reopen LanBridge.
-- 日本語 · 設定の一番上で言語を選び、保存します。タスクトレイから終了し、再度起動してください。
-
-译文随 EXE 一起发布。维护者可在 src/LanBridge/Languages.json 编辑译文，保留 {0}、{1} 等参数及换行，在 Lang.cs 管理系统语言匹配。Windows 文件选择器和系统错误沿用操作系统语言。旧传输记录中的详细错误可能保留原语言。
-
 ## 三步传文件
 
 1. **两台电脑都打开 `LanBridge.exe`。** 把它们连到同一个可信的 Wi-Fi 或有线网络。初次打开默认是主机。在存放文件的那台电脑上，打开「设置」，勾选「作为副机」并保存。
