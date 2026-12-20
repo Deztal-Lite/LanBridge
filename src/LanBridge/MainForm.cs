@@ -5,7 +5,7 @@ using Timer = System.Windows.Forms.Timer;
 
 namespace LanBridge;
 
-internal sealed class MainForm : Form
+internal sealed partial class MainForm : Form
 {
     private readonly State state;
     private readonly Identity identity;
@@ -20,7 +20,7 @@ internal sealed class MainForm : Form
     private readonly CancellationTokenSource lifetime = new();
     private readonly Label overview = new() { Dock = DockStyle.Fill, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft };
     private readonly Label status = new() { Dock = DockStyle.Bottom, Height = 30, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft };
-    private readonly Label currentPath = new() { Dock = DockStyle.Top, Height = 30, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft };
+    private readonly Label currentPath = new() { Dock = DockStyle.Fill, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft };
     private readonly Label diskTitle = Heading(Lang.T("本机概览"));
     private readonly ListView peers = Grid((Lang.T("状态"), 64), (Lang.T("主机名"), 176), ("IP", 134), ("MAC", 158), ("Windows", 210), (Lang.T("角色"), 74), (Lang.T("最后在线"), 110));
     private readonly ListView files = Grid((Lang.T("名称"), 206), (Lang.T("大小"), 104), (Lang.T("修改时间"), 155));
@@ -29,24 +29,27 @@ internal sealed class MainForm : Form
     {
         DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill, FormattingEnabled = true
     };
+    private readonly Label shareSummary = new()
+    {
+        Dock = DockStyle.Fill, AutoEllipsis = true, UseMnemonic = false,
+        TextAlign = ContentAlignment.MiddleLeft, ForeColor = Studio.Muted
+    };
     private readonly FlowLayoutPanel diskRows = new() { Dock = DockStyle.Fill, AutoScroll = true, FlowDirection = FlowDirection.TopDown, WrapContents = false };
     private readonly Facts details = new();
     private readonly FlowLayoutPanel browseTools = Bar();
-    private readonly Button previousPage;
     private readonly Panel transfersPane;
     private readonly ProgressBar progress = new() { Width = 155, Height = 22, Style = ProgressBarStyle.Continuous };
     private readonly Button more = new SoftButton() { AutoSize = true, Text = Lang.T("下一页"), Enabled = false };
-    private readonly List<Button> writeButtons = [];
     private readonly List<Button> powerButtons = [];
     private readonly Button wake;
     private readonly Button pauseJob;
     private readonly Button cancelJob;
-    private Button? downloadButton;
     private readonly bool quiet;
     private bool started;
     private bool quitting;
     private bool canClose;
     private bool updating;
+    private long detailRequest;
     private bool refreshing;
     private bool autoSleeping;
     private bool pausePainting;
@@ -58,7 +61,6 @@ internal sealed class MainForm : Form
     private string folder = "";
     private int page;
     private int nextPage;
-    private readonly Stack<int> pageHistory = new();
     private long navigation;
     private long nextDetails;
     private long lastInteraction = Environment.TickCount64;
@@ -106,7 +108,7 @@ internal sealed class MainForm : Form
         ForeColor = Surface.Ink;
         var sidebar = new Panel { Dock = DockStyle.Left, Width = 258, Padding = new Padding(17,14,4,14), BackColor = Surface.Paper };
         var brand = Heading(Lang.T("邻机"));
-        brand.Font = Studio.Title;
+        brand.Font = new Font(Lang.FontFamily, 17, FontStyle.Bold);
         brand.Dock = DockStyle.Top;
         brand.Height = 65;
         brand.Padding = new Padding(9,0,0,0);
@@ -132,16 +134,16 @@ internal sealed class MainForm : Form
         var header = new Panel { Dock = DockStyle.Top, Height = 76, Padding = new Padding(26,0,15,0) };
         var tools = Bar();
         tools.Dock = DockStyle.Right;
-        tools.Width = 380;
         tools.Padding = new Padding(0,17,0,0);
         Add(tools,Lang.T("刷新"),RefreshNow);
         var showCode = Add(tools,Lang.T("显示配对码"),ShowCode);
         showCode.Visible = state.Current.Agent;
-        tools.Width = showCode.Visible ? 380 : 225;
+        tools.AutoScroll = false;
+        tools.AutoSize = true;
+        tools.AutoSizeMode = AutoSizeMode.GrowAndShrink;
         Activated += (_,_) =>
         {
             showCode.Visible = state.Current.Agent;
-            tools.Width = state.Current.Agent ? 380 : 225;
         };
         Add(tools,Lang.T("配对设备"),Pair);
         diskTitle.Font = Studio.Title;
@@ -154,10 +156,18 @@ internal sealed class MainForm : Form
 
         var browser = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 6, Padding = new Padding(24,8,24,8) };
         browser.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));
-        foreach (int height in new[]{40,154,48,42,44})
+        foreach (int height in new[]{38,150,48,40,44})
             browser.RowStyles.Add(new RowStyle(SizeType.Absolute,height));
         browser.RowStyles.Add(new RowStyle(SizeType.Percent,100));
-        browser.Controls.Add(Heading(Lang.T("存储空间")),0,0);
+        var storageHeader = new Panel { Dock = DockStyle.Fill, Margin = Padding.Empty };
+        storageHeader.Controls.Add(Heading(Lang.T("存储空间")));
+        storageHeader.Controls.Add(toggleStorage);
+        toggleStorage.Click += (_, _) =>
+        {
+            storageCollapsed = !storageCollapsed;
+            ArrangeBrowser();
+        };
+        browser.Controls.Add(storageHeader,0,0);
         browser.Controls.Add(diskRows,0,1);
         var shareHeader = new Panel { Dock = DockStyle.Fill };
         var shareTitle = Heading(Lang.T("共享文件"));
@@ -165,34 +175,17 @@ internal sealed class MainForm : Form
         shareTitle.Width = 122;
         shares.FlatStyle = FlatStyle.Flat;
         shares.BackColor = Surface.Paper;
+        shares.Format += (_, args) =>
+        {
+            if (args.ListItem is ShareView item) args.Value = ShareCaption(item);
+        };
         shares.Visible = false;
         shareHeader.Padding = new Padding(0,8,0,0);
         shareHeader.Controls.Add(shares);
+        shareHeader.Controls.Add(shareSummary);
         shareHeader.Controls.Add(shareTitle);
         browser.Controls.Add(shareHeader,0,2);
-        currentPath.ForeColor = Studio.Muted;
-        browser.Controls.Add(currentPath,0,3);
-        browseTools.Visible = files.Visible = false;
-        Add(browseTools,Lang.T("返回"),Upper);
-        downloadButton = Add(browseTools,Lang.T("下载"),Download);
-        writeButtons.Add(Add(browseTools,Lang.T("上传"),Upload));
-        var modify = new ContextMenuStrip { Font = Font };
-        foreach (var (label,op) in new[]{(Lang.T("新建文件夹"),"mkdir"),(Lang.T("重命名"),"rename"),(Lang.T("复制"),"copy"),(Lang.T("移动"),"move"),(Lang.T("删除"),"delete")})
-            modify.Items.Add(label,null,(_,_)=>Run(()=>Change(op)));
-        var edit = Add(browseTools,Lang.T("更多"),()=>Task.CompletedTask);
-        edit.Click += (_,_) => modify.Show(edit,0,edit.Height);
-        files.ContextMenuStrip = modify;
-        modify.Opening += (_,e) => e.Cancel = !edit.Enabled;
-        writeButtons.Add(edit);
-        var prev = Add(browseTools,Lang.T("上一页"),Previous);
-        prev.Visible = more.Visible = false;
-        browseTools.Controls.Add(more);
-        more.Click += (_,_) => Run(Next);
-        previousPage = prev;
-        browser.Controls.Add(browseTools,0,4);
-        Surface.Table(files);
-        files.Resize += (_,_) => files.Columns[0].Width = Math.Max(135,files.ClientSize.Width-280);
-        browser.Controls.Add(files,0,5);
+        SetupFileBrowser(browser);
         diskRows.SizeChanged += (_,_) =>
         {
             foreach (Control row in diskRows.Controls) row.Width = Math.Max(1,diskRows.ClientSize.Width-22);
@@ -206,7 +199,7 @@ internal sealed class MainForm : Form
         var rightTitle = Heading(Lang.T("设备信息"));
         rightTitle.Dock = DockStyle.Top;
         rightTitle.Height = 48;
-        var actions = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 52, AutoScroll = true };
+        var actions = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 52, WrapContents = false };
         var commands = new ContextMenuStrip { Font = Font };
         foreach (var (label,action) in new[]{(Lang.T("睡眠"),"sleep"),(Lang.T("锁定"),"lock"),(Lang.T("重启"),"restart"),(Lang.T("关机"),"shutdown"),(Lang.T("取消倒计时"),"cancel")})
             commands.Items.Add(label,null,(_,_)=>Run(()=>SendPower(action,label)));
@@ -222,15 +215,21 @@ internal sealed class MainForm : Form
         infoTip.SetToolTip(actions.Controls[^1],Lang.T("网络唤醒说明"));
         actions.Controls[^1].AutoSize = false;
         actions.Controls[^1].Size = new Size(32,34);
+        actions.SizeChanged += (_, _) =>
+        {
+            int width = Math.Max(60, (actions.ClientSize.Width - actions.Controls[^1].Width - 18) / 2);
+            control.AutoSize = wake.AutoSize = false;
+            control.Size = wake.Size = new Size(width, Math.Max(34, Font.Height + 9));
+        };
         right.Controls.Add(details);
         right.Controls.Add(rightTitle);
         right.Controls.Add(actions);
-        FormClosed += (_,_) => { commands.Dispose(); modify.Dispose(); };
+        FormClosed += (_,_) => { commands.Dispose(); fileMenu.Dispose(); fileTip.Dispose(); };
 
         var transferPanel = new Panel { Dock = DockStyle.Bottom, Height = 161, Padding = new Padding(18, 0, 18, 0) };
         var transferTools = Bar();
         transferTools.Dock = DockStyle.Top;
-        transferTools.Height = 40;
+        transferTools.Height = 48;
         transferTools.Controls.Add(new Label { Text = Lang.T("传输任务"), Font = Studio.Section, AutoSize = true, Margin = new Padding(0, 9, 10, 0) });
         transferTools.Controls.Add(progress);
         progress.Visible = false;
@@ -248,13 +247,25 @@ internal sealed class MainForm : Form
             return Task.CompletedTask;
         });
         Add(transferTools, Lang.T("历史记录"), ShowHistory);
+        transferTools.Controls.Add(toggleTasks);
+        toggleTasks.Click += (_, _) =>
+        {
+            tasksCollapsed = !tasksCollapsed;
+            PaintTransfers(true);
+        };
+        jobs.ShowItemToolTips = true;
         transferPanel.Controls.Add(jobs);
         transferPanel.Controls.Add(transferTools);
         transfersPane = transferPanel;
         transferPanel.Height = 48;
         pauseJob.Visible = cancelJob.Visible = false;
         jobs.Visible = false;
-        jobs.Resize += (_,_) => jobs.Columns[6].Width = Math.Max(165,jobs.ClientSize.Width-739);
+        jobs.Resize += (_,_) =>
+        {
+            jobs.Columns[0].Width = TextRenderer.MeasureText("23:59:59", Font).Width + 8;
+            int fixedWidth = jobs.Columns.Cast<ColumnHeader>().Take(6).Sum(c => c.Width);
+            jobs.Columns[6].Width = Math.Max(135, jobs.ClientSize.Width - fixedWidth - 6);
+        };
         Controls.Add(browser);
         Controls.Add(right);
         Controls.Add(transferPanel);
@@ -270,7 +281,7 @@ internal sealed class MainForm : Form
         {
             sidebar.Width = Math.Clamp(ClientSize.Width/5,206,258);
             right.Width = Math.Clamp(ClientSize.Width/4,289,329);
-            browser.RowStyles[1].Height = ClientSize.Height < 710 ? 82 : 154;
+            ArrangeBrowser();
         };
         peers.ShowItemToolTips = true;
         peers.SelectedIndexChanged += (_, _) =>
@@ -281,10 +292,8 @@ internal sealed class MainForm : Form
         shares.SelectedIndexChanged += (_, _) =>
         {
             if (updating) return;
-            Run(async () => { ResetPath(); await Browse(); });
+            Run(async () => { ResetPath(); SetNote(""); await Browse(); });
         };
-        files.SelectedIndexChanged += (_, _) => SetButtons();
-        files.DoubleClick += (_, _) => Run(OpenEntry);
         jobs.SelectedIndexChanged += (_, _) => { if (!updating) SetJobButtons(); };
         timer.Tick += async (_, _) =>
         {
@@ -297,6 +306,7 @@ internal sealed class MainForm : Form
         SetButtons();
         currentPath.Text = Lang.T("选择已配对的设备后可浏览共享");
         details.Text = Lang.T("选择左侧设备查看详情，或点击“刷新”查看本机状态。");
+        ArrangeBrowser();
     }
 
     protected override void SetVisibleCore(bool value)
@@ -331,6 +341,7 @@ internal sealed class MainForm : Form
         quitting = true;
         timer.Stop();
         lifetime.Cancel();
+        listing?.Cancel();
         tray.Visible = false;
         power.Dispose();
         try
@@ -372,7 +383,7 @@ internal sealed class MainForm : Form
     {
         if (quitting) return;
         CheckSleep();
-        if (!Visible || refreshing) return;
+        if (!Visible) return;
         long now = Environment.TickCount64;
         bool idle = now - lastInteraction >= 30_000 && transfers.Active == 0;
         if (idle && !pausePainting)
@@ -388,7 +399,7 @@ internal sealed class MainForm : Form
             var local = await Task.Run(() => WindowsInfo.Snapshot(state.Current));
             if (!quitting && selected is null) ShowDetails(local);
         }
-        if (selected is not null && now >= nextDetails)
+        if (selected is not null && !refreshing && now >= nextDetails)
         {
             nextDetails = now + (idle ? 15_000 : 5000);
             await RefreshDetails(false);
@@ -396,7 +407,7 @@ internal sealed class MainForm : Form
     }
     private void CheckSleep()
     {
-        if (autoSleeping || power.Pending || transfers.Active + lan.ActiveTransfers > 0) return;
+        if (autoSleeping || power.Pending || modifying || previewing || transfers.Active + lan.ActiveTransfers > 0) return;
         long now = Environment.TickCount64;
         if (now - lastSleepAttempt < 120_000) return;
         var s = state.Current;
@@ -426,8 +437,9 @@ internal sealed class MainForm : Form
             if (!quitting && selected is null) ShowDetails(snapshot);
             return;
         }
+        long previous = navigation;
         await RefreshDetails(true);
-        if (CurrentShare() is { Available: true }) await Browse();
+        if (previous == navigation && CurrentShare() is { Available: true }) await Browse();
     }
     private async Task<bool> ConfirmOnline(Device device)
     {
@@ -452,7 +464,11 @@ internal sealed class MainForm : Form
         var plan = lan.Network;
         string header = plan is null ? $"{lan.Status}" :
             Lang.T("{0}    网关 {1}    本机 {2} / {3}    在线 {4}    {5}", plan.Subnet, plan.Gateway, plan.Address, Mac(plan.Mac), list.Count(LanService.Online), lan.Status);
-        if (overview.Text != header) overview.Text = header;
+        if (overview.Text != header)
+        {
+            overview.Text = header;
+            fileTip.SetToolTip(overview, header);
+        }
         var stale = list.FirstOrDefault(d => LanService.Online(d) && settings.Peers.Any(p => p.Id != d.Notice.Id && p.Name == d.Notice.Name
             && list.Any(old => old.Notice.Id == p.Id && !LanService.Online(old))));
         if (stale is not null && note.Length == 0)
@@ -490,6 +506,7 @@ internal sealed class MainForm : Form
             diskTitle.Text = $"{d.Notice.Name}";
             ResetPath();
             SetShares([]);
+            SetNote("");
             details.Text = "";
             PaintDisks([]);
             SetButtons();
@@ -499,12 +516,16 @@ internal sealed class MainForm : Form
     }
     private async Task RefreshDetails(bool explicitRefresh)
     {
-        if (selected is not { } device || refreshing) return;
+        if (selected is not { } device) return;
+        long request = ++detailRequest;
+        refreshing = false;
         if (!LanService.Online(device) || !IsTrusted(device))
         {
             details.Text = LanService.Online(device) ? Lang.T("{0}\r\n{1}\r\n\r\n配对后可查看磁盘和设备详情。", device.Notice.Name, device.Notice.Windows) :
                 Lang.T("{0}\r\n\r\n设备已离线。已配对设备可发送网络唤醒包。", device.Notice.Name);
             if (diskRows.Controls.Count > 0) PaintDisks([]);
+            SetShares([]);
+            currentPath.Text = LanService.Online(device) ? Lang.T("选择已配对的设备后可浏览共享") : Lang.T("此设备已离线。");
             return;
         }
         refreshing = true;
@@ -512,15 +533,18 @@ internal sealed class MainForm : Form
         {
             using var timeout = Deadline(5);
             var reply = await lan.Client.Call(device, new Request("details"), timeout.Token);
-            if (quitting || deviceKey != device.Notice.Id || reply.Details is not { } snapshot) return;
+            if (quitting || request != detailRequest || deviceKey != device.Notice.Id || !IsTrusted(device)
+                || reply.Details is not { } snapshot) return;
             ShowDetails(snapshot);
             SetShares(snapshot.Shares);
+            if (snapshot.Shares.Length == 0)
+                currentPath.Text = selected.Notice.Paused ? Lang.T("副机已暂停共享。") : Lang.T("请在副机的“本机共享”中添加文件夹。");
         }
-        catch (Exception e) when (!quitting)
+        catch (Exception e)
         {
-            if (explicitRefresh) SetNote(Wire.PublicMessage(e));
+            if (!quitting && request == detailRequest && explicitRefresh) SetNote(Wire.PublicMessage(e));
         }
-        finally { refreshing = false; }
+        finally { if (request == detailRequest) refreshing = false; }
     }
     private bool IsTrusted(Device device) => state.Current.Peers.Any(p => p.Id == device.Notice.Id && p.Name == device.Notice.Name);
     private void ShowDetails(MachineDetails s)
@@ -554,11 +578,19 @@ internal sealed class MainForm : Form
         finally { diskRows.ResumeLayout(); }
     }
     private ShareView? CurrentShare() => shares.SelectedItem as ShareView;
+    private static string ShareCaption(ShareView item)
+    {
+        string access = !item.Available ? Lang.T("路径不可用") : item.Writable ? Lang.T("读写") : Lang.T("只读");
+        return Lang.T("{0}  [{1}]", item.Name, access);
+    }
     private void SetShares(ShareView[] items)
     {
-        shares.Visible = items.Length > 0;
         if (shares.Items.Cast<ShareView>().SequenceEqual(items)) return;
-        string? prior = CurrentShare()?.Id;
+        shares.Visible = items.Length > 1;
+        shareSummary.Visible = items.Length == 1;
+        shareSummary.Text = items.Length == 1 ? ShareCaption(items[0]) : "";
+        var old = CurrentShare();
+        string? prior = old?.Id;
         updating = true;
         shares.BeginUpdate();
         try
@@ -571,155 +603,13 @@ internal sealed class MainForm : Form
         finally { shares.EndUpdate(); updating = false; }
         files.Visible = items.Length > 0;
         browseTools.Visible = items.Length > 0;
-        if (CurrentShare()?.Id != prior) { ResetPath(); Run(Browse); }
-        else if (CurrentShare()?.Available != true)
+        if (CurrentShare()?.Id != prior || old?.Available != CurrentShare()?.Available)
         {
-            navigation++;
-            files.Items.Clear();
-            currentPath.Text = Lang.T("共享路径不可用");
+            ResetPath();
+            if (CurrentShare() is { Available: true }) Run(Browse);
+            else if (CurrentShare() is not null) currentPath.Text = Lang.T("共享路径不可用");
         }
-        else if (files.Items.Count == 0 && currentPath.Text == Lang.T("共享路径不可用")) Run(Browse);
         SetButtons();
-    }
-    private void ResetPath()
-    {
-        navigation++;
-        folder = "";
-        page = 0;
-        nextPage = 0;
-        pageHistory.Clear();
-        previousPage.Visible = more.Visible = false;
-        files.Items.Clear();
-        currentPath.Text = Lang.T("选择共享后可浏览文件");
-    }
-    private static string Join(string path, string name) => path.Length == 0 ? name : $"{path}/{name}";
-    private async Task Browse()
-    {
-        var share = CurrentShare();
-        var device = selected;
-        long guard = ++navigation;
-        if (device is null || share is null) return;
-        currentPath.Text = share.Available ? $"{share.Name} / {folder}" : Lang.T("共享路径不可用");
-        more.Enabled = false;
-        if (!share.Available || !await ConfirmOnline(device)) { files.Items.Clear(); return; }
-        using var timeout = Deadline(12);
-        var reply = await lan.Client.Call(device, new Request("list", share.Id, folder, Offset: page), timeout.Token);
-        if (quitting || navigation != guard || reply.Page is not { } entries) return;
-        files.BeginUpdate();
-        try
-        {
-            files.Items.Clear();
-            foreach (var entry in entries.Entries.OrderByDescending(e => e.Directory).ThenBy(e => e.Name, StringComparer.CurrentCultureIgnoreCase))
-            {
-                string first = entry.Link ? Lang.T("{0} [链接]", entry.Name) : entry.Directory ? $"{entry.Name} /" : entry.Name;
-                var item = new ListViewItem([first, entry.Directory ? "" : Display.Bytes(entry.Size), entry.Modified.ToLocalTime().ToString("yyyy-MM-dd HH:mm")]) { Tag = entry };
-                files.Items.Add(item);
-            }
-            nextPage = entries.Next;
-            previousPage.Visible = more.Visible = pageHistory.Count > 0 || entries.More;
-            previousPage.Enabled = pageHistory.Count > 0;
-            more.Enabled = entries.More;
-        }
-        finally { files.EndUpdate(); }
-        SetButtons();
-    }
-    private async Task Upper()
-    {
-        if (folder.Length == 0) return;
-        int cut = folder.LastIndexOf('/');
-        folder = cut < 0 ? "" : folder[..cut];
-        page = 0;
-        pageHistory.Clear();
-        await Browse();
-    }
-    private async Task Previous()
-    {
-        if (pageHistory.TryPop(out int prior)) { page = prior; await Browse(); }
-    }
-    private async Task Next()
-    {
-        if (nextPage > page)
-        {
-            pageHistory.Push(page);
-            page = nextPage;
-            await Browse();
-        }
-    }
-    private FileEntry? Entry() => files.SelectedItems.Count == 0 ? null : (FileEntry?)files.SelectedItems[0].Tag;
-    private async Task OpenEntry()
-    {
-        if (Entry() is not { Link: false } entry) return;
-        if (!entry.Directory) { await Download(); return; }
-        folder = Join(folder, entry.Name);
-        page = 0;
-        pageHistory.Clear();
-        await Browse();
-    }
-    private Task Download()
-    {
-        if (selected is not { } d || CurrentShare() is not { Available: true } s || Entry() is not { Directory: false, Link: false } item)
-            return Task.CompletedTask;
-        using var dialog = new SaveFileDialog { Title = Lang.T("选择下载位置"), FileName = item.Name, AddExtension = false, OverwritePrompt = false };
-        if (dialog.ShowDialog(this) == DialogResult.OK)
-        {
-            transfers.Start(d, s.Id, Join(folder, item.Name), dialog.FileName, false);
-            PaintTransfers(true);
-        }
-        return Task.CompletedTask;
-    }
-    private Task Upload()
-    {
-        if (selected is not { } d || CurrentShare() is not { Available: true, Writable: true } s) return Task.CompletedTask;
-        using var dialog = new OpenFileDialog { Title = Lang.T("选择要上传的文件") };
-        if (dialog.ShowDialog(this) == DialogResult.OK)
-        {
-            transfers.Start(d, s.Id, Join(folder, ShareFiles.Part(Path.GetFileName(dialog.FileName))), dialog.FileName, true);
-            PaintTransfers(true);
-        }
-        return Task.CompletedTask;
-    }
-    private async Task Change(string action)
-    {
-        if (selected is not { } d || CurrentShare() is not { Available: true, Writable: true } s) return;
-        var entry = Entry();
-        string remotePath;
-        string target = "";
-        if (action == "mkdir")
-        {
-            string? name = Dialogs.Input(this, Lang.T("新建文件夹"), Lang.T("文件夹名称"));
-            if (name is null) return;
-            remotePath = Join(folder, ShareFiles.Part(name));
-        }
-        else
-        {
-            if (entry is null || entry.Link) { SetNote(Lang.T("请选择普通文件或文件夹。")); return; }
-            remotePath = Join(folder, entry.Name);
-            if (action == "delete")
-            {
-                if (MessageBox.Show(this, Lang.T("永久删除“{0}”？文件夹必须为空。", entry.Name), Lang.T("确认删除"),
-                    MessageBoxButtons.OKCancel, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.OK) return;
-            }
-            else if (action == "rename")
-            {
-                string? name = Dialogs.Input(this, Lang.T("重命名"), Lang.T("新名称"), entry.Name);
-                if (name is null || name == entry.Name) return;
-                target = Join(folder, ShareFiles.Part(name));
-                action = "move";
-            }
-            else
-            {
-                if (action == "copy" && entry.Directory) { SetNote(Lang.T("复制支持单个文件。")); return; }
-                string? path = Dialogs.Input(this, action == "copy" ? Lang.T("复制文件") : Lang.T("移动项目"),
-                    Lang.T("请输入同一共享内的目标相对路径，用 / 分隔，并包含文件名。"), remotePath);
-                if (path is null || path == remotePath) return;
-                target = string.Join('/', path.Split('/').Select(ShareFiles.Part));
-            }
-        }
-        using var timeout = Deadline(action == "copy" ? 610 : 12);
-        if (action == "copy") SetNote(Lang.T("副机正在复制文件。"));
-        await lan.Client.Call(d, new Request(action, s.Id, remotePath, target, Directory: entry?.Directory ?? false), timeout.Token);
-        await Browse();
-        SetNote(Lang.T("操作完成。"));
     }
 
     private async Task ToggleSharing()
@@ -812,10 +702,8 @@ internal sealed class MainForm : Form
     {
         bool paired = selected is { } d && IsTrusted(d);
         bool connected = paired && LanService.Online(selected!);
-        bool writable = connected && CurrentShare() is { Writable: true, Available: true };
-        foreach (var button in writeButtons) button.Enabled = writable;
+        UpdateFileActions();
         foreach (var button in powerButtons) button.Enabled = connected && selected!.Notice.Agent;
-        if (downloadButton is not null) downloadButton.Enabled = connected && CurrentShare() is { Available: true } && Entry() is { Directory: false, Link: false };
         if (wake is not null) wake.Enabled = paired;
     }
     private Task EditShares()
@@ -830,6 +718,7 @@ internal sealed class MainForm : Form
         dialog.ShowDialog(this);
         Text = Lang.T("邻机 · 局域网共享 · {0}", (state.Current.Agent ? Lang.T("副机") : Lang.T("主机")));
         if (!state.Current.Agent || !state.Current.AllowControl) power.Cancel();
+        if (selected is not null && !IsTrusted(selected)) SetShares([]);
         PaintDevices();
         SetButtons();
         return Task.CompletedTask;
@@ -848,14 +737,21 @@ internal sealed class MainForm : Form
     private void PaintTransfers(bool force)
     {
         var current = SelectedJob();
-        var items = transfers.Jobs.Reverse().Select(x => (Job: x, View: x.Status())).ToArray();
+        var items = transfers.Jobs.Select(x => (Job: x, View: x.Status()))
+            .OrderBy(x => x.View.Finished ? 2 : x.View.Status == "排队中" ? 1 : 0)
+            .ThenByDescending(x => x.View.Finished ? x.Job.Started : DateTimeOffset.MinValue).ToArray();
         string signature = string.Join('|', items.Select(x => $"{x.View.Finished}:{x.View.Done}:{x.View.Status}"));
         if (!force && signature == transferSignature) return;
         transferSignature = signature;
-        bool expanded = items.Length > 0;
+        bool expanded = items.Length > 0 && !tasksCollapsed;
+        toggleTasks.Visible = items.Length > 0;
+        toggleTasks.Text = tasksCollapsed ? Lang.T("展开") : Lang.T("收起");
         jobs.Visible = expanded;
         transfersPane.Height = expanded ? 142 : 48;
-        pauseJob.Visible = cancelJob.Visible = items.Any(item => !item.View.Finished);
+        pauseJob.Visible = cancelJob.Visible = expanded && items.Any(item => !item.View.Finished);
+        ArrangeBrowser();
+        int topIndex = jobs.TopItem?.Index ?? 0;
+        if (current == null || items.All(x => x.Job != current)) current = items.FirstOrDefault().Job;
         updating = true;
         jobs.BeginUpdate();
         try
@@ -869,18 +765,21 @@ internal sealed class MainForm : Form
                 var row = new ListViewItem([item.Started.ToString("HH:mm:ss"), Lang.T(item.Direction), item.Name, ratio,
                     view.Paused || view.Finished || view.Speed <= 0 ? "—" : Lang.T("{0}/秒", Display.Bytes(view.Speed)), eta, Lang.Result(view.Status)]) { Tag = item };
                 jobs.Items.Add(row);
-                row.Selected = item == (current ?? items[0].Job);
+                row.Selected = item == current;
+                row.ToolTipText = $"{item.Name}   {Lang.Result(view.Status)}";
             }
         }
         finally { jobs.EndUpdate(); updating = false; }
+        if (expanded && topIndex > 0) jobs.TopItem = jobs.Items[Math.Min(topIndex,jobs.Items.Count-1)];
         SetJobButtons();
     }
     private void SetJobButtons()
     {
         var current = SelectedJob()?.Status();
-        pauseJob.Enabled = current is { Finished: false } && current.Value.Status != "正在连接";
+        pauseJob.Enabled = current is { Finished: false, Status: "传输中" or "已暂停" };
+        pauseJob.Text = current is { Paused: true } ? Lang.T("继续传输") : Lang.T("暂停传输");
         cancelJob.Enabled = current is { Finished: false };
-        progress.Visible = current.HasValue;
+        progress.Visible = !tasksCollapsed && current is { Finished: false };
         progress.Value = current is { Size: > 0 } ? (int)Math.Min(100, current.Value.Done * 100d / current.Value.Size)
             : current is { Status: "完成" } ? 100 : 0;
     }
@@ -938,11 +837,6 @@ internal sealed class MainForm : Form
     {
         base.OnLoad(e);
         Text = Lang.T("邻机 · 局域网共享 · {0}", (state.Current.Agent ? Lang.T("副机") : Lang.T("主机")));
-        shares.Format += (_, args) =>
-        {
-            if (args.ListItem is ShareView item)
-                args.Value = Lang.T("{0}  [{1}]", item.Name, (!item.Available ? Lang.T("路径不可用") : item.Writable ? Lang.T("读写") : Lang.T("只读")));
-        };
         SetJobButtons();
         if (selected is null) Run(RefreshNow);
     }

@@ -10,7 +10,25 @@ LanBridge transfers files directly between two Windows PCs on the same local net
 
 1. **Open LanBridge on both PCs.** Connect both to the same trusted Wi-Fi or wired network. LanBridge starts in host mode. On the PC that holds the files, open **Settings**, turn on **Run as agent**, and save.
 2. **Pair the PCs.** On the agent, choose **Show code** and leave the window open. On the host, select the agent and choose **Pair**. Verify that the fingerprints match, then enter the agent's six-digit code.
-3. **Share and download.** On the agent, open **My shares** and add a folder. On the host, select the share and double-click a file to download it. Shares are read-only by default. To upload from the host, switch that share to read/write on the agent.
+3. **Choose files.** On the agent, open **My shares** and add a folder. On the host, select the agent and share. Double-click a file to preview it, then select **Download** to save a copy.
+
+## Working with files
+
+![Selecting files in a writable share with sample data](docs/files.en.png)
+
+| Task | On the host |
+| --- | --- |
+| Preview | Double-click a file or select it and press Space. Text and code previews show the first 256 KiB. PNG, JPEG and BMP previews support up to 8 MiB, 16 megapixels and 16,384 pixels per side. For PDFs, Office files and other formats, the preview shows file details and a download button. |
+| Download several files | Use Ctrl or Shift to select files, or Ctrl+A to select all files on this page. Choose **Download** or press Ctrl+D and pick one destination folder. |
+| Upload | Choose **Upload** or press Ctrl+U to select local files, or drag them from File Explorer onto the list. The folder refreshes after upload. |
+| Delete files from the agent | Select files and choose **Delete** or press Delete. Check the device, path and list before confirming. **Deletion is permanent.** You can also remove one empty folder at a time. |
+| Navigate and organize | Double-click folders to open them. Use Alt+Up or Backspace to go up, F5 to refresh and F2 to rename. Right-click to copy, move or create a folder. |
+
+**Shares start as read-only.** For uploads and deletion, open **My shares** on the agent, select the folder and choose **Toggle access** to allow writing. File permissions are independent of remote power controls.
+
+Each page holds up to 200 items. Four transfers can run at once and the rest wait in the queue. If a destination already exists, the task reports a conflict and preserves the original. To transfer files from a folder, open it and select its contents.
+
+**Upgrading** · Quit LanBridge from the system tray on both PCs, replace the EXE in its current location, and reopen it. Preview requires version 1.4.0 or later on both PCs. Pairings and shares are stored under `%APPDATA%\LanBridge`. Choose Simplified Chinese, Traditional Chinese, English or Japanese in Settings and restart to apply.
 
 Closing the window minimizes LanBridge to the system tray. To exit completely, right-click its tray icon and select **Quit**.
 

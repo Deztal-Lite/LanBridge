@@ -1423,5 +1423,175 @@
     "en": "Quit from the system tray and reopen LanBridge to change languages.",
     "ja": "トレイから終了し、再起動すると言語が変わります。",
     "zh-Hant": "請從系統匣結束並重新開啟鄰機以切換語言。"
+  },
+  "预览": {
+    "en": "Preview",
+    "ja": "プレビュー",
+    "zh-Hant": "預覽"
+  },
+  "正在加载预览…": {
+    "en": "Loading preview…",
+    "ja": "プレビューを読み込み中…",
+    "zh-Hant": "正在載入預覽…"
+  },
+  "文件已更改，请刷新后重试。": {
+    "en": "File changed. Refresh and try again.",
+    "ja": "ファイルが変更されました。更新して再度お試しください。",
+    "zh-Hant": "檔案已變更，請重新整理後再試。"
+  },
+  "空文件": {
+    "en": "Empty file",
+    "ja": "空のファイルです",
+    "zh-Hant": "空白檔案"
+  },
+  "图片预览上限为 8 MiB、1600 万像素。": {
+    "en": "Preview supports images up to 8 MiB and 16 megapixels.",
+    "ja": "プレビューできる画像は 8 MiB、1,600 万画素までです。",
+    "zh-Hant": "圖片預覽上限為 8 MiB、1600 萬像素。"
+  },
+  "仅显示前 256 KiB": {
+    "en": "Showing the first 256 KiB",
+    "ja": "先頭 256 KiB のみ表示",
+    "zh-Hant": "僅顯示前 256 KiB"
+  },
+  "此格式仅显示文件信息。": {
+    "en": "Only file details are available for this format.",
+    "ja": "この形式はファイル情報のみ表示できます。",
+    "zh-Hant": "此格式僅顯示檔案資訊。"
+  },
+  "请更新副机以支持预览。": {
+    "en": "Update the agent to enable preview.",
+    "ja": "プレビューするには子機を更新してください。",
+    "zh-Hant": "請更新副機以支援預覽。"
+  },
+  "图片损坏或格式不受支持。": {
+    "en": "Damaged or unsupported image.",
+    "ja": "画像が破損しているか、未対応の形式です。",
+    "zh-Hant": "圖片損毀或格式不支援。"
+  },
+  "排队中": {
+    "en": "Queued",
+    "ja": "待機中",
+    "zh-Hant": "排隊中"
+  },
+  "已有任务正在写入同一目标。": {
+    "en": "Another transfer is writing to the same destination.",
+    "ja": "別の転送で同じ保存先を使用しています。",
+    "zh-Hant": "其他傳輸已使用相同的目的地。"
+  },
+  "展开": {
+    "en": "Show",
+    "ja": "展開",
+    "zh-Hant": "展開"
+  },
+  "收起": {
+    "en": "Hide",
+    "ja": "折りたたむ",
+    "zh-Hant": "收合"
+  },
+  "暂停传输": {
+    "en": "Pause",
+    "ja": "一時停止",
+    "zh-Hant": "暫停傳輸"
+  },
+  "继续传输": {
+    "en": "Resume",
+    "ja": "再開",
+    "zh-Hant": "繼續傳輸"
+  },
+  "请在副机的“本机共享”中添加文件夹。": {
+    "en": "Add a folder under My shares on the agent.",
+    "ja": "子機の「共有の管理」でフォルダーを追加してください。",
+    "zh-Hant": "請在副機的「本機共用」中新增資料夾。"
+  },
+  "上一级文件夹": {
+    "en": "Parent folder",
+    "ja": "上のフォルダーへ",
+    "zh-Hant": "上一層資料夾"
+  },
+  "按住 Ctrl 或 Shift 多选文件，再下载到同一文件夹。": {
+    "en": "Use Ctrl or Shift to select files and download them to one folder.",
+    "ja": "Ctrl または Shift で複数のファイルを選択し、同じフォルダーに保存できます。",
+    "zh-Hant": "按住 Ctrl 或 Shift 選取多個檔案，下載到同一資料夾。"
+  },
+  "从远程共享永久删除所选项目": {
+    "en": "Delete permanently from the remote share",
+    "ja": "共有先の選択項目を完全に削除",
+    "zh-Hant": "從遠端共用永久刪除所選項目"
+  },
+  "打开": {
+    "en": "Open",
+    "ja": "開く",
+    "zh-Hant": "開啟"
+  },
+  "已选 {0} 项": {
+    "en": "{0} selected",
+    "ja": "{0} 件選択",
+    "zh-Hant": "已選 {0} 項"
+  },
+  "{0} 项": {
+    "en": "Items: {0}",
+    "ja": "{0} 件",
+    "zh-Hant": "{0} 項"
+  },
+  "选择多个文件或将文件拖到列表上传。": {
+    "en": "Choose files or drop them on this list to upload.",
+    "ja": "ファイルを選ぶかリストにドロップしてアップロードします。",
+    "zh-Hant": "選取多個檔案或將檔案拖到清單上傳。"
+  },
+  "选中本页文件": {
+    "en": "Select files on this page",
+    "ja": "このページのファイルを選択",
+    "zh-Hant": "選取本頁檔案"
+  },
+  "正在打开 {0}…": {
+    "en": "Opening {0}…",
+    "ja": "{0} を開いています…",
+    "zh-Hant": "正在開啟 {0}…"
+  },
+  "选择 {0} 个文件的保存位置": {
+    "en": "Choose a folder for {0} files",
+    "ja": "{0} 個のファイルの保存先を選択",
+    "zh-Hant": "選擇 {0} 個檔案的儲存位置"
+  },
+  "请选择文件，文件夹无法整组上传。": {
+    "en": "Select files only. Folder upload is unavailable.",
+    "ja": "ファイルを選択してください。フォルダー単位の転送には対応していません。",
+    "zh-Hant": "請選擇檔案，無法整個上傳資料夾。"
+  },
+  "共享状态已变化，请重新选择文件。": {
+    "en": "The share changed. Select the files again.",
+    "ja": "共有状態が変わりました。ファイルを選び直してください。",
+    "zh-Hant": "共用狀態已改變，請重新選擇檔案。"
+  },
+  "已加入 {0} 个传输任务": {
+    "en": "Queued {0} transfers",
+    "ja": "{0} 件を転送キューに追加しました",
+    "zh-Hant": "已加入 {0} 個傳輸工作"
+  },
+  "已完成 {0}/{1}，取消 {2}，失败 {3}": {
+    "en": "Completed {0}/{1} · Canceled {2} · Failed {3}",
+    "ja": "完了 {0}/{1} ・中止 {2} ・失敗 {3}",
+    "zh-Hant": "已完成 {0}/{1}，取消 {2}，失敗 {3}"
+  },
+  "已从 {0} 删除 {1}/{2} 项": {
+    "en": "Deleted {1}/{2} items from {0}",
+    "ja": "{0} から {1}/{2} 件を削除しました",
+    "zh-Hant": "已從 {0} 刪除 {1}/{2} 項"
+  },
+  "将永久删除 {0} 项，无法撤销。": {
+    "en": "Permanently delete {0} items? This cannot be undone.",
+    "ja": "{0} 件を完全に削除します。元には戻せません。",
+    "zh-Hant": "將永久刪除 {0} 項，無法復原。"
+  },
+  "只读 · 请在副机切换为读写后上传或删除": {
+    "en": "Read-only · Enable read/write on the agent to upload or delete",
+    "ja": "読取専用。子機で書き込みを許可するとアップロードや削除ができます。",
+    "zh-Hant": "唯讀 · 請在副機切換為讀寫後上傳或刪除"
+  },
+  "双击预览 · Ctrl / Shift 多选 · 拖入文件上传": {
+    "en": "Double-click to preview · Ctrl / Shift to select · Drop to upload",
+    "ja": "ダブルクリックでプレビュー · Ctrl / Shift で複数選択 · ドロップで転送",
+    "zh-Hant": "按兩下預覽 · Ctrl / Shift 多選 · 拖入檔案上傳"
   }
 }

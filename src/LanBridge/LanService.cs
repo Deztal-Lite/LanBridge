@@ -273,13 +273,13 @@ internal sealed class LanService : IAsyncDisposable
                 CheckTrust(proof);
                 if (files)
                 {
-                    if (action is not ("upload" or "download")) throw new RemoteException("文件端口只接受传输请求。");
+                    if (action is not ("upload" or "download" or "preview")) throw new RemoteException("文件端口只接受传输请求。");
                     if (!transferSlots.Wait(0)) throw new RemoteException("副机传输任务已满，请稍后重试。");
                     Touch();
                     Interlocked.Increment(ref activeTransfers);
                     try
                     {
-                        deadline.CancelAfter(Timeout.InfiniteTimeSpan);
+                        deadline.CancelAfter(action == "preview" ? TimeSpan.FromSeconds(30) : Timeout.InfiniteTimeSpan);
                         await Transfer(stream, request, proof, () => streamStarted = true, token).ConfigureAwait(false);
                     }
                     finally
@@ -421,6 +421,8 @@ internal sealed class LanService : IAsyncDisposable
     private async Task Transfer(SslStream stream, Request request, Proof proof, Action started, CancellationToken token)
     {
         if (request.Path is null || request.Size < 0) throw new RemoteException("文件参数无效。");
+        bool preview = request.Action == "preview";
+        if (preview && request.Size > Preview.ImageLimit) throw new RemoteException("文件参数无效。");
         bool upload = request.Action == "upload";
         var share = GetShare(request.Share, upload);
         using var path = ShareFiles.Resolve(share, request.Path, upload, false, allowNew: upload);
@@ -440,7 +442,9 @@ internal sealed class LanService : IAsyncDisposable
             started();
             await Wire.Send(stream, new Reply(true, Size: size), frameDeadline.Token).ConfigureAwait(false);
             frameDeadline.CancelAfter(Timeout.InfiniteTimeSpan);
-            await Wire.Copy(file, stream, size, token, Check).ConfigureAwait(false);
+            // Size in the reply is the full length. Only the requested prefix travels for previews.
+            long bytes = preview ? Math.Min(size, request.Size) : size;
+            await Wire.Copy(file, stream, bytes, token, Check).ConfigureAwait(false);
         }
         else
         {

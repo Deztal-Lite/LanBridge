@@ -58,6 +58,8 @@ internal static class Surface
     public static void Table(ListView view)
     {
         Rows(view,40);
+        var icons = new FileIcons();
+        view.Disposed += (_, _) => icons.Dispose();
         view.OwnerDraw = true;
         view.DrawColumnHeader += (_,e) =>
         {
@@ -69,30 +71,51 @@ internal static class Surface
         {
             var r = e.Bounds;
             var g = e.Graphics;
-            using var background = new SolidBrush(e.Item?.Selected == true ? Color.FromArgb(224,239,255)
-                : e.ItemIndex%2 == 0 ? Color.White : Paper);
-            g.FillRectangle(background,r);
-            if (e.ColumnIndex == 0 && e.Item?.Tag is FileEntry file)
+            var file = e.Item?.Tag as FileEntry;
+            bool selected = e.Item?.Selected == true;
+            var color = e.ItemIndex % 2 == 0 ? Color.White : Paper;
+            if (selected) color = file is null ? Color.FromArgb(224,239,255)
+                : view.Focused ? Color.FromArgb(208, 231, 255) : Color.FromArgb(225, 232, 242);
+            using var background = new SolidBrush(color);
+            g.FillRectangle(background, r);
+            if (file is not null && e.ColumnIndex == 0)
             {
-                g.SmoothingMode = SmoothingMode.AntiAlias;
-                int y = r.Top+r.Height/2;
-                if (file.Directory)
+                int margin = Math.Max(4, view.LogicalToDeviceUnits(6));
+                int size = Math.Min(view.LogicalToDeviceUnits(26), r.Height - 4);
+                if (e.Item!.Focused && view.Focused)
                 {
-                    Fill(g,new(r.X+7,y-9,11,7), Color.FromArgb(82,180,238),2);
-                    Fill(g,new(r.X+7,y-6,22,15), Color.FromArgb(109,201,250),3);
+                    // Keyboard focus can move independently from a multi-selection.
+                    Fill(g, new(r.X, r.Top + 4, view.LogicalToDeviceUnits(3), r.Height - 8), Studio.Blue, 2);
                 }
-                else
-                {
-                    Fill(g,new(r.X+10,y-10,16,21),Color.FromArgb(200,202,209),3);
-                    Fill(g,new(r.X+11,y-9,14,19),Color.White,2);
-                    g.DrawLine(Pens.Silver,r.X+14,y-2,r.X+21,y-2);
-                    g.DrawLine(Pens.Silver,r.X+14,y+2,r.X+20,y+2);
-                }
-                r.X += 34;
-                r.Width -= 34;
+                if (size <= 0 || r.Width < size + margin) return;
+                icons.Draw(g, file, new Rectangle(r.X + margin, r.Y + (r.Height - size) / 2, size, size));
+                r.X += size + 2 * margin;
+                r.Width -= size + 3 * margin;
+                if (r.Width > 0) FileName(g, e.SubItem?.Text ?? file.Name, file, r, view.Font);
+                return;
             }
-            Text(g,e.SubItem?.Text ?? "",r,e.ColumnIndex==0 ? Ink : Studio.Muted);
+            Text(g,e.SubItem?.Text ?? "",r,e.ColumnIndex == 0 || (file is not null && selected) ? Ink : Studio.Muted);
         };
+    }
+
+    private static void FileName(Graphics g, string label, FileEntry file, Rectangle bounds, Font font)
+    {
+        const TextFormatFlags flags = TextFormatFlags.SingleLine | TextFormatFlags.NoPadding |
+            TextFormatFlags.NoPrefix | TextFormatFlags.VerticalCenter;
+        int Width(string value) => TextRenderer.MeasureText(g, value, font, Size.Empty, flags).Width;
+        // Keep the extension visible so similarly named files are easy to tell apart.
+        string extension = Path.GetExtension(file.Name);
+        if (!file.Directory && !file.Link && extension.Length is > 1 and <= 12 && Width(label) > bounds.Width)
+        {
+            int width = Width(extension);
+            if (bounds.Width - width > font.Height * 2)
+            {
+                TextRenderer.DrawText(g, extension, font, new Rectangle(bounds.Right - width, bounds.Y, width, bounds.Height), Ink, flags);
+                bounds.Width -= width;
+                label = file.Name[..^extension.Length];
+            }
+        }
+        TextRenderer.DrawText(g, label, font, bounds, file.Link ? Studio.Muted : Ink, flags | TextFormatFlags.EndEllipsis);
     }
 }
 
@@ -122,8 +145,9 @@ internal sealed class Facts : Panel
             var pair = line.Split("  ",2);
             if (pair.Length == 2)
             {
-                Surface.Text(e.Graphics,pair[0],new(0,y,95,row),Studio.Muted);
-                Surface.Text(e.Graphics,pair[1],new(92,y,width-92,row),Surface.Ink,null,true);
+                int split = Math.Min(width / 2, TextRenderer.MeasureText(pair[0], Font).Width + 6);
+                Surface.Text(e.Graphics,pair[0],new(0,y,split,row),Studio.Muted);
+                Surface.Text(e.Graphics,pair[1],new(split,y,width-split,row),Surface.Ink,null,true);
                 e.Graphics.DrawLine(Pens.Gainsboro,3,y+row-1,width-3,y+row-1);
             }
             else Surface.Text(e.Graphics,line,new(0,y,width,row),Surface.Ink,Surface.Bold);

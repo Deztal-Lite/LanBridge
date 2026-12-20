@@ -28,6 +28,17 @@ internal static class Studio
 internal sealed class SoftButton : Button
 {
     private bool hover;
+    private string? compactLabel;
+    public string? CompactLabel
+    {
+        get => compactLabel;
+        set
+        {
+            if (compactLabel == value) return;
+            compactLabel = value;
+            Invalidate();
+        }
+    }
     public SoftButton()
     {
         FlatStyle = FlatStyle.Flat;
@@ -59,7 +70,7 @@ internal sealed class SoftButton : Button
             Surface.Text(g,glyph,new(10,0,34,Height),Studio.Muted,symbols);
             Surface.Text(g,Text,new(48,0,Width-50,Height),Surface.Ink);
         }
-        else TextRenderer.DrawText(g, Text, Font, ClientRectangle, ink,
+        else TextRenderer.DrawText(g, CompactLabel ?? Text, Font, ClientRectangle, ink,
             TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
         if (Focused && ShowFocusCues) ControlPaint.DrawFocusRectangle(g, Rectangle.Inflate(ClientRectangle, -4, -4));
     }

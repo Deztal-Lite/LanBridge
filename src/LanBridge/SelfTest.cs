@@ -101,6 +101,7 @@ internal static class SelfTest
 
         host.Remember(new(b.Id, b.Name, plan.Mac, b.Key, plan.Address.ToString()));
         await Denied(() => client.Call(target.Device, new Request("details"), token), "服务端拒绝未知设备");
+        await Denied(() => Preview.ReadAsync(client, target.Device, open.Id, "你好.txt", 80, token), "拒绝未配对预览");
         await Denied(() => client.Call(target.Device, new Request("restart"), token), "服务端拒绝未配对电源请求");
         string code = service.Pairing.Start();
         await Denied(() => client.Pair(target.Device, target.Key, code == "000000" ? "000001" : "000000", token), "错误配对码");
@@ -115,12 +116,19 @@ internal static class SelfTest
         Check(page.Page!.Entries.Any(x => x.Name == "你好.txt"), "中文文件枚举");
         await Denied(() => client.Call(target.Device, new Request("list", open.Id, ".."), token), "拒绝越界");
         await Denied(() => client.Call(target.Device, new Request("mkdir", readOnly.Id, "禁止"), token), "只读权限");
+        File.WriteAllText(Path.Combine(readOnlyPath, "sample.txt"), "abcdef");
+        var previewData = await Preview.ReadAsync(client, target.Device, readOnly.Id, "sample.txt", 3, token);
+        Check(previewData.Size == 6 && System.Text.Encoding.UTF8.GetString(previewData.Bytes) == "abc", "只读预览限制读取长度");
+        await Denied(() => client.Call(target.Device, new Request("delete", readOnly.Id, "sample.txt"), token), "只读共享禁止删除");
+        Check(File.Exists(Path.Combine(readOnlyPath, "sample.txt")), "只读文件保留");
+        rows.Add("PASS · 已配对只读预览、读取长度上限、未配对拒绝及只读删除拦截");
         await client.Call(target.Device, new Request("mkdir", open.Id, "测试"), token).ConfigureAwait(false);
         await client.Call(target.Device, new Request("copy", open.Id, "你好.txt", "测试/副本.txt"), token).ConfigureAwait(false);
         await client.Call(target.Device, new Request("move", open.Id, "测试/副本.txt", "测试/改名.txt"), token).ConfigureAwait(false);
         await client.Call(target.Device, new Request("delete", open.Id, "测试/改名.txt"), token).ConfigureAwait(false);
         Check(!File.Exists(Path.Combine(source, "测试", "改名.txt")), "文件操作");
         agent.Update(s => s with { Paused = true });
+        await Denied(() => Preview.ReadAsync(client, target.Device, open.Id, "你好.txt", 10, token), "暂停共享禁止预览");
         await Denied(() => client.Call(target.Device, new Request("list", open.Id), token), "暂停共享");
         agent.Update(s => s with { Paused = false });
         await Denied(() => client.Call(target.Device, new Request("restart"), token), "远控默认关闭");
@@ -142,6 +150,22 @@ internal static class SelfTest
         await using var hostService = new LanService(host, a, () => plan, discovery: false);
         await Until(() => hostService.Ready, token).ConfigureAwait(false);
         await using var transfers = new Transfers(hostService, host);
+        string[] names = Enumerable.Range(1, 9).Select(i => $"队列 {i}.txt").ToArray();
+        foreach (string name in names) File.WriteAllText(Path.Combine(root, name), name);
+        var uploads = names.Select(name => transfers.Start(target.Device, open.Id, name, Path.Combine(root, name), true)).ToArray();
+        await Task.WhenAll(uploads.Select(item => item.Completion)).WaitAsync(token);
+        Check(uploads.All(job => job.Status().Status == "完成"), "批量上传");
+        string downloads = Directory.CreateDirectory(Path.Combine(root, "downloads")).FullName;
+        var batch = names.Select(name => transfers.Start(target.Device, open.Id, name, Path.Combine(downloads, name), false)).ToArray();
+        await Task.WhenAll(batch.Select(item => item.Completion)).WaitAsync(token);
+        Check(names.All(name => File.ReadAllText(Path.Combine(downloads, name)) == name), "多选下载逐个校验");
+        var refused = transfers.Start(target.Device, readOnly.Id, "new.txt", Path.Combine(root, names[0]), true);
+        await refused.Completion.WaitAsync(token);
+        Check(refused.Status().Status.StartsWith("失败：") && !File.Exists(Path.Combine(readOnlyPath, "new.txt")), "只读拒绝上传");
+        foreach (string name in names)
+            await client.Call(target.Device, new Request("delete", open.Id, name), token);
+        Check(names.All(name => !File.Exists(Path.Combine(source, name)) && File.Exists(Path.Combine(downloads, name))), "远程删除只影响共享端");
+        rows.Add("PASS · 9 个文件排队上传、批量下载、内容校验、远程删除及只读上传拦截");
         var upload = transfers.Start(target.Device, open.Id, "large.bin", seed, true);
         await Until(() => upload.Status().Finished || upload.Status().Status == "传输中", token).ConfigureAwait(false);
         Check(upload.Toggle(), "暂停上传");
